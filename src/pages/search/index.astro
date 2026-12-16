@@ -14,6 +14,7 @@ import Footer from '../../components/Footer.astro';
       <input 
         type="text" 
         id="search-bar"
+        aria-label="Search by name"
         placeholder="Search by name..." 
         class="border p-2 rounded-lg w-full"
       />
@@ -153,6 +154,7 @@ import Footer from '../../components/Footer.astro';
         };
 
         const filterListings = () => {
+          const searchTerm = searchBar.value.trim().toLowerCase();
           const minPrice = parseFloat(minPriceInput.value) || 0;
           const maxPrice = parseFloat(maxPriceInput.value) || Infinity;
           const minSize = parseFloat(minSizeInput.value) || 0;
@@ -161,15 +163,11 @@ import Footer from '../../components/Footer.astro';
 
           listings.forEach(listing => {
             const data = JSON.parse(listing.getAttribute('data-listing'));
-            let shouldDisplay = true;
-
-            if (data.price < minPrice || data.price > maxPrice) {
-              shouldDisplay = false;
-            } else if (data.size < minSize || data.size > maxSize) {
-              shouldDisplay = false;
-            } else if (data.bedrooms < minBedrooms) {
-              shouldDisplay = false;
-            }
+            const shouldDisplay =
+              data.name.toLowerCase().includes(searchTerm) &&
+              data.price >= minPrice && data.price <= maxPrice &&
+              data.size >= minSize && data.size <= maxSize &&
+              data.bedrooms >= minBedrooms;
 
             listing.style.display = shouldDisplay ? '' : 'none';
           });
@@ -186,20 +184,7 @@ import Footer from '../../components/Footer.astro';
           filterListings();
         };
 
-        const filterListingsBySearch = () => {
-          const searchTerm = searchBar.value.toLowerCase();
-
-          listings.forEach(listing => {
-            const data = JSON.parse(listing.getAttribute('data-listing'));
-            const shouldDisplay = data.name.toLowerCase().includes(searchTerm);
-
-            listing.style.display = shouldDisplay ? '' : 'none';
-          });
-
-          updateResultsCounter();
-        };
-
-        searchBar.addEventListener('input', filterListingsBySearch);
+        searchBar.addEventListener('input', filterListings);
 
         sortButton.addEventListener('click', () => {
           sortOptions.classList.toggle('hidden');
