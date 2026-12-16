@@ -13,7 +13,7 @@ Property Hub is a real estate demo built with Astro and Tailwind CSS. It uses sa
 
 ## Run locally
 
-Use Node.js 22 and npm to match the GitHub Pages build.
+Use Node.js 22 (22.23.4 or newer) and npm to match the GitHub Pages build.
 
 ```sh
 git clone https://github.com/ldaniel2726/property-hub.git
