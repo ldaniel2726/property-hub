@@ -8,6 +8,6 @@ export default defineConfig({
   devToolbar: {
     enabled: false
   },
-  site: 'https://property-hub.github.io',
+  site: 'https://ldaniel2726.github.io',
   base: 'property-hub',
 });

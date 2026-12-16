@@ -1,64 +1,55 @@
 ---
-
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const section = Astro.url.pathname.slice(home.length).split('/')[0];
+const activeSection = section === 'search' ? 'properties' : section;
+const links = [
+    { slug: '', label: 'Home' },
+    { slug: 'properties', label: 'Properties' },
+    { slug: 'about', label: 'About' },
+    { slug: 'contact', label: 'Contact' },
+].map(({ slug, label }) => ({
+    label,
+    href: slug ? `${home}${slug}/` : home,
+    active: activeSection === slug,
+}));
 ---
 
 <div class="flex flex-col items-center p-6">
     <div class="flex flex-row md:items-center w-full justify-between">
-        <a class="font-bold text-xl w-2/6 md:w-auto text-gray-800" href="/">Property Hub</a>
+        <a class="font-bold text-xl w-2/6 md:w-auto text-gray-800" href={home}>Property Hub</a>
         <div class="md:hidden w-1/6 flex justify-center md:w-auto">
-            <button id="menu-button" class="text-black focus:outline-none">
+            <button id="menu-button" aria-label="Menu" aria-controls="mobile-nav-links" aria-expanded="false" class="text-black">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                 </svg>
             </button>
         </div>
         <div id="nav-links" class="hidden md:flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 w-2/6 md:w-auto text-gray-800">
-            <a id="home" class="relative uppercase expanding-underline" href="/property-hub/">Home</a>
-            <a id="properties" class="relative uppercase expanding-underline" href="/property-hub/properties/">Properties</a>
-            <a id="about" class="relative uppercase expanding-underline" href="/property-hub/about">About</a>
-            <a id="contact" class="relative uppercase expanding-underline" href="/property-hub/contact">Contact</a>
+            {links.map(({ label, href, active }) => (
+                <a class="relative uppercase expanding-underline"
+                   href={href} aria-current={active ? 'location' : undefined}>{label}</a>
+            ))}
         </div>
         <a class="underline w-2/6 md:w-auto text-right text-gray-800" href="tel:+36300000000">+36 30 000 0000</a>
     </div>
-    <div id="mobile-nav-links" class="hidden w-full flex justify-center overflow-hidden transition-all duration-500 ease-in-out text-gray-800">
+    <div id="mobile-nav-links" class="hidden md:hidden w-full flex justify-center text-gray-800">
         <div class="w-min flex flex-col space-y-2 mt-4 pb-4">
-            <a id="home-mobile" class="relative uppercase expanding-underline text-center" href="/property-hub/">Home</a>
-            <a id="properties-mobile" class="relative uppercase expanding-underline text-center" href="/property-hub/properties/">Properties</a>
-            <a id="about-mobile" class="relative uppercase expanding-underline text-center" href="/property-hub/about">About</a>
-            <a id="contact-mobile" class="relative uppercase expanding-underline text-center" href="/property-hub/contact">Contact</a>
+            {links.map(({ label, href, active }) => (
+                <a class="relative uppercase expanding-underline text-center"
+                   href={href} aria-current={active ? 'location' : undefined}>{label}</a>
+            ))}
         </div>
     </div>
 </div>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        const path = window.location.pathname;
-        const normalizedPath = path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path;
-        const pageMap = {
-            '/property-hub/': ['home', 'home-mobile'],
-            '/property-hub/properties': ['properties', 'properties-mobile'],
-            '/property-hub/about': ['about', 'about-mobile'],
-            '/property-hub/contact': ['contact', 'contact-mobile'],
-            '/property-hub/search': ['properties', 'properties-mobile']
-        };
-
-        const currentPage = pageMap[path];
-        if (currentPage) {
-            currentPage.forEach(id => document.getElementById(id).classList.add('selection-underline'));
-        }
-
         const menuButton = document.getElementById('menu-button');
         const navLinks = document.getElementById('mobile-nav-links');
 
         menuButton.addEventListener('click', () => {
-            navLinks.classList.toggle('hidden');
-            if (!navLinks.classList.contains('hidden')) {
-                navLinks.style.maxHeight = navLinks.scrollHeight + "px";
-            } else {
-                navLinks.classList.toggle('hidden');
-                navLinks.style.maxHeight = "0";
-                setTimeout(() => navLinks.classList.toggle('hidden'), 500);
-            }
+            const hidden = navLinks.classList.toggle('hidden');
+            menuButton.setAttribute('aria-expanded', String(!hidden));
         });
     });
 </script>
@@ -76,12 +67,8 @@
     }
 
     .expanding-underline:hover::after,
-    .selection-underline::after {
+    .expanding-underline[aria-current]::after {
         width: 100%;
         left: 0;
-    }
-
-    #mobile-nav-links {
-        max-height: 0;
     }
 </style>
