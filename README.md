@@ -1,54 +1,31 @@
-# Astro Starter Kit: Basics
+# Property Hub
+
+[Browse the demo](https://ldaniel2726.github.io/property-hub/properties/) · [View a sample listing](https://ldaniel2726.github.io/property-hub/properties/5/)
+
+Property Hub is a real estate demo built with Astro and Tailwind CSS. It uses sample listings, so you can explore the site without an account or a database.
+
+## Try it out
+
+- Browse homes for sale and rent.
+- Set a price range, floor area and minimum bedroom count.
+- Sort the results by price, size or number of bedrooms.
+- Open a listing to see the property details.
+
+## Run locally
+
+Use Node.js 22 and npm to match the GitHub Pages build.
 
 ```sh
-npm create astro@latest -- --template basics
+git clone https://github.com/ldaniel2726/property-hub.git
+cd property-hub
+npm ci
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Open [localhost:4321/property-hub/](http://localhost:4321/property-hub/) if Astro uses its default port.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## How it works
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+The [sample data](src/data/db.json) feeds the [listings page](src/pages/properties/index.astro) and [individual property pages](src/pages/properties/%5Bid%5D.astro). To experiment with the listings, edit the JSON file and run the site locally.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Run `npm run build` to generate the static site and `npm run preview` to check the build. A [GitHub Actions workflow](.github/workflows/deploy.yml) deploys the site to GitHub Pages on pushes to `main`.
