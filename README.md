@@ -1,19 +1,21 @@
 # Property Hub
 
-[Browse the demo](https://ldaniel2726.github.io/property-hub/properties/) · [View a sample listing](https://ldaniel2726.github.io/property-hub/properties/5/)
+[Explore the live demo](https://ldaniel2726.github.io/property-hub/) · [Browse homes](https://ldaniel2726.github.io/property-hub/properties/) · [Open a sample search](https://ldaniel2726.github.io/property-hub/search/?mode=Rent&has-Gym=1)
 
-Property Hub is a real estate demo built with Astro and Tailwind CSS. It uses sample listings, so you can explore the site without an account or a database.
+A real estate demo built with Astro and Tailwind CSS. Explore ten fictional homes, narrow the list and compare favorites without signing in.
+
+[![Property Hub search and featured homes](docs/home.png)](https://ldaniel2726.github.io/property-hub/)
 
 ## Try it out
 
-- Browse homes for sale and rent.
-- Set a price range, floor area and minimum bedroom count.
-- Sort the results by price, size or number of bedrooms.
-- Open a listing to see the property details.
+- Search by name, location or type. Combine price, area, bedroom, bathroom and amenity filters. Copy the results URL to share a search.
+- Open a listing for a larger photo, amenities and similar homes in the same market. Purchase prices and monthly rents are in USD.
+- Use the heart on two or more listings and open **Saved** to compare them side by side. Favorites stay in local storage on the current browser and device. A shared search URL excludes the saved IDs.
+- Preview a message on a listing and copy the draft. The static demo does not transmit or persist contact details.
 
 ## Run locally
 
-Use Node.js 22 (22.23.4 or newer) and npm to match the GitHub Pages build.
+Use Node.js 22.23.4 or newer and npm.
 
 ```sh
 git clone https://github.com/ldaniel2726/property-hub.git
@@ -24,8 +26,21 @@ npm run dev
 
 Open [localhost:4321/property-hub/](http://localhost:4321/property-hub/) if Astro uses its default port.
 
-## How it works
+## Build and test
 
-The [sample data](src/data/db.json) feeds the [listings page](src/pages/properties/index.astro) and [individual property pages](src/pages/properties/%5Bid%5D.astro). To experiment with the listings, edit the JSON file and run the site locally.
+```sh
+npm run build
+npm test
+npx playwright install chromium
+npm run test:browser
+```
 
-Run `npm run build` to generate the static site and `npm run preview` to check the build. A [GitHub Actions workflow](.github/workflows/deploy.yml) deploys the site to GitHub Pages on pushes to `main`.
+The Node tests check catalog behavior and generated HTML. Playwright loads the production files from the local build and tests mobile layouts, navigation, filters, saved homes and draft previews. Set `CHROME_CHANNEL=chrome` to use an installed Chrome browser. Set `HUB_URL` to a deployed URL ending in `/property-hub/` for a live smoke test.
+
+The [GitHub Actions workflow](.github/workflows/deploy.yml) checks pull requests and publishes successful builds from main to GitHub Pages.
+
+## Content
+
+Edit the [sample catalog](src/data/db.json) to change listings. The [shared catalog](src/components/Catalog.astro) powers the property and search pages. Astro generates [individual listing pages](src/pages/properties/%5Bid%5D.astro) at build time.
+
+The [photo credits](PHOTOS.md) link to the illustrative Unsplash images. No listing represents an actual offer.
