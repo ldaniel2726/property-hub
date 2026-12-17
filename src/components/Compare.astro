@@ -1,0 +1,69 @@
+---
+import { priceLabel } from '../lib/format';
+import homes from '../data/db.json';
+const rows = [
+  ['Location', home => home.location],
+  ['Price', priceLabel],
+  ['Type', home => home.type],
+  ['Area', home => home.size + ' m²'],
+  ['Bedrooms', home => home.bedrooms],
+  ['Bathrooms', home => home.bathrooms],
+  ['Amenities', home => home.amenities.join(', ')],
+] as const;
+---
+<div class="comparison">
+  <button class="action" id="compare" aria-haspopup="dialog" disabled>Compare homes</button>
+  <p id="compare-hint">Save at least two matching homes to compare them.</p>
+</div>
+<dialog id="comparison" aria-labelledby="compare-title">
+  <form method="dialog">
+    <h2 id="compare-title">Compare homes</h2>
+    <button>Close</button>
+  </form>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+    <table>
+      <thead>
+        <tr><th scope="col">Home</th>
+          {homes.map(home => <th scope="col" data-home={home.id}>
+            <a href={'/property-hub/properties/' + home.id + '/'}>{home.name}</a>
+          </th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, value]) => <tr>
+          <th scope="row">{name}</th>
+          {homes.map(home => <td data-home={home.id}>{value(home)}</td>)}
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#comparison')!;
+  document.getElementById('compare')!.onclick = () => {
+    const ids = new Set(Array.from(document.querySelectorAll<HTMLElement>('.listing-item:not([hidden])'), card => card.dataset.id));
+    dialog.querySelectorAll<HTMLElement>('[data-home]').forEach(cell => {
+      cell.hidden = !ids.has(cell.dataset.home);
+    });
+    dialog.showModal();
+  };
+</script>
+<style>
+  .comparison, form { display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; }
+  .comparison { margin-bottom:1.6rem; }
+  button:disabled { background:var(--mist); color:#526662; cursor:not-allowed; }
+  dialog { margin:auto; width:fit-content; max-width:94vw; padding:1rem; color:var(--ink); border-radius:1rem; }
+  dialog::backdrop { background:#041b1ec7; }
+  h2 { font-size:1.4rem; }
+  form { justify-content:space-between; margin-bottom:1rem; }
+  form button, a { text-decoration:underline; font-weight:700; padding-block:.5rem; }
+  .scroll { overflow:auto; max-height:68vh; }
+  th,td { text-align:left; padding:.9rem; border-bottom:1px solid var(--line); }
+  [data-home] { min-width:11rem; max-width:16rem; }
+  th:first-child { position:sticky; left:0; background:var(--mist); }
+  thead { position:sticky; top:0; background:white; z-index:1; }
+  @media(max-width:600px) {
+    th,td { font-size:.85rem; padding:.55rem; }
+    [data-home] { min-width:8rem; }
+  }
+</style>
