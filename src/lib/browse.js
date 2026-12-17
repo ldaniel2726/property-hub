@@ -11,7 +11,21 @@ const grid = byId('listings');
 const cards = new Map(Array.from(grid.children, card => [Number(card.dataset.id), card]));
 let filters = {};
 
+const markers = document.querySelectorAll('[data-area]');
+for (const marker of markers) {
+  marker.onclick = () => {
+    search.value = marker.dataset.area;
+    render();
+  };
+}
+byId('all-areas').onclick = () => {
+  search.value = '';
+  render();
+};
+
 function render() {
+  for (const marker of markers)
+    marker.setAttribute('aria-pressed', String(search.value === marker.dataset.area));
   let total = 0;
   const params = new URLSearchParams();
   if (search.value) params.set('q', search.value);

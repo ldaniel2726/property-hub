@@ -115,3 +115,12 @@ test('all pages fit a narrow viewport and every local image decodes', async t =>
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route);
   }
 });
+test('map markers filter the list on phones and reset the search', async t => {
+  const page = await visit(t, 'properties/', 360);
+  await page.click('.areas summary');
+  await page.click('[data-area="Texas"]');
+  assert.equal(await page.locator('.listing-item:visible').count(), 1);
+  assert.match(page.url(), /q=Texas/);
+  await page.click('#all-areas');
+  assert.equal(await page.locator('.listing-item:visible').count(), homes.length);
+});
