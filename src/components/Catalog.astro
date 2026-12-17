@@ -12,7 +12,7 @@ const fields = [
 ];
 ---
 <html lang="en">
-  <Head title={Astro.props.title} />
+  <Head title={Astro.props.title} noindex={Astro.props.savedOnly || Astro.props.title === 'Search'} />
   <body>
     <Navbar/>
     <main class="frame">

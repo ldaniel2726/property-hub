@@ -3,15 +3,32 @@ import '@fontsource-variable/manrope/index.css';
 import '../styles/global.css';
 
 interface Props {
-	title: string;
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
 }
-
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Explore sample homes for sale and rent. Filter by location, amenities and budget, then compare your favorites.',
+  image = '/property-hub/homes/ranch-house.webp',
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const pageTitle = title + ' | Property Hub';
 ---
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/property-hub/favicon.svg" />
-    <title>{title} | Property Hub</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/property-hub/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>{pageTitle}</title>
 </head>
