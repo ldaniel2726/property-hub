@@ -25,7 +25,7 @@ const similar = recommendations(listings, listing);
       <section class="listing">
         <button id="enlarge" aria-label="View larger photo" aria-haspopup="dialog">
           <img src={listing.image} alt={listing.name} fetchpriority="high" />
-          <span>View photo ↗</span>
+          <span>View 3 photos ↗</span>
         </button>
         <div>
           <p>{listing.type} for {listing.rentOrBuy === 'Rent' ? 'rent' : 'sale'} · {listing.location}</p>
@@ -43,9 +43,14 @@ const similar = recommendations(listings, listing);
           </ul>
         </div>
       </section>
-      <dialog aria-label={listing.name} id="photo-dialog">
+      <dialog data-photos={JSON.stringify([listing.image, ...listing.gallery])} aria-label={listing.name} id="photo-dialog">
         <form method="dialog"><button class="action">Close photo</button></form>
         <img src={listing.image} alt={listing.name} loading="lazy" />
+        <div class="controls">
+          <button id="prev" aria-label="Previous photo">←</button>
+          <output>Sample photo 1 / 3</output>
+          <button id="next" aria-label="Next photo">→</button>
+        </div>
       </dialog>
       <Inquiry home={listing.name} />
       {similar.length > 0 && (
@@ -59,7 +64,23 @@ const similar = recommendations(listings, listing);
     </main>
     <Footer />
     <script>
-      document.getElementById('enlarge')!.onclick = () => document.querySelector<HTMLDialogElement>('#photo-dialog')!.showModal();
+      const viewer = document.querySelector<HTMLDialogElement>('#photo-dialog')!;
+      const images = JSON.parse(viewer.dataset.photos!);
+      const image = viewer.querySelector('img')!;
+      let current = 0;
+      function show(index: number) {
+        current = (index + images.length) % images.length;
+        image.src = images[current];
+        image.alt = viewer.getAttribute('aria-label') + ' – sample photo ' + (current + 1);
+        viewer.querySelector('output')!.textContent = 'Sample photo ' + (current + 1) + ' / ' + images.length;
+      }
+      document.getElementById('enlarge')!.onclick = () => { show(0); viewer.showModal(); };
+      document.getElementById('prev')!.onclick = () => show(current - 1);
+      document.getElementById('next')!.onclick = () => show(current + 1);
+      viewer.onkeydown = event => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      };
     </script>
   </body>
 </html>
@@ -71,7 +92,9 @@ const similar = recommendations(listings, listing);
   #enlarge img { aspect-ratio:1.3; width:100%; object-fit:cover; border-radius:1.25rem; }
   #enlarge span { position:absolute; right:1rem; bottom:1rem; border-radius:.6rem; padding:.5rem 1rem; background:white; font-weight:700; font-size:.9rem; }
   dialog { margin:auto; background:transparent; }
-  dialog img { max-height:80vh; border-radius:1rem; }
+  .controls { display:flex; align-items:center; justify-content:center; gap:1rem; color:white; }
+  .controls button { font-size:1.6rem; padding:.5rem; }
+  dialog img { max-height:65dvh; margin:auto; border-radius:1rem; }
   dialog form { text-align:right; margin-bottom:.5rem; }
   dialog::backdrop { background:#041b1eee; }
   h1 { font-size:clamp(2rem,4vw,3.8rem); margin:.5rem 0; }

@@ -124,3 +124,12 @@ test('map markers filter the list on phones and reset the search', async t => {
   await page.click('#all-areas');
   assert.equal(await page.locator('.listing-item:visible').count(), homes.length);
 });
+test('listing gallery wraps across sample images', async t => {
+  const page = await visit(t, 'properties/1/', 360);
+  await page.click('#enlarge');
+  await page.keyboard.press('ArrowLeft');
+  assert.match(await page.textContent('#photo-dialog output'), /3 \/ 3/);
+  await page.locator('#photo-dialog img').evaluate(image => image.decode());
+  await page.click('#next');
+  assert.equal(await page.getAttribute('#photo-dialog img','src'), homes[0].image);
+});
