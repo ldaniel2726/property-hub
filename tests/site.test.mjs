@@ -42,3 +42,12 @@ test('home search submits to the Pages base path without JavaScript', () => {
   assert.match(page, /name="mode"/);
   assert.match(page, /name="q"/);
 });
+
+test('detail pages include location, bathrooms and all amenities', () => {
+  for (const home of homes) {
+    const page = readFileSync('dist/properties/' + home.id + '/index.html', 'utf8');
+    assert.ok(page.includes(home.location));
+    assert.ok(page.includes(home.bathrooms + ' bath'));
+    for (const item of home.amenities) assert.ok(page.includes(item));
+  }
+});

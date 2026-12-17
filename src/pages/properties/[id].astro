@@ -5,51 +5,42 @@ import Head from '../../components/Head.astro';
 import Footer from '../../components/Footer.astro';
 import listings from '../../data/db.json';
 
-export async function getStaticPaths() {
-  const paths = listings.map(listing => ({
-    params: { id: listing.id.toString() }
-  }));
-
-  console.log('Generated paths:', paths);
-
-  return paths;
+export function getStaticPaths() {
+  return listings.map(listing => ({ params: { id: String(listing.id) }, props: { listing } }));
 }
-
-export async function getStaticProps({ params }) {
-  const listing = listings.find(listing => listing.id.toString() === params.id);
-
-  console.log('Fetched listing:', listing);
-
-  return {
-    props: {
-      listing
-    }
-  };
-}
-
-const id = Astro.params.id;
-const listing = listings.find(listing => listing.id.toString() === id);
+const { listing } = Astro.props;
 ---
-
 <html lang="en">
-  <Head title={listing ? listing.name : 'Listing Details'} />
-  <body class="bg-gray-200">
+  <Head title={listing.name} />
+  <body>
     <Navbar />
-    <main class="container mx-auto p-6">
-      {listing ? (
-        <>
-          <header class="mb-8">
-            <h1 class="font-bold text-4xl text-gray-800">{listing.name}</h1>
-          </header>
-          <section class="flex flex-col md:flex-row mb-8">
-            <img src={listing.image} alt={listing.name} class="w-full md:w-1/2 rounded-lg" />
-            <div class="md:ml-8 mt-4 md:mt-0">
-              <p class="text-gray-800 text-3xl font-bold mb-4">{priceLabel(listing)}</p>
-              <p class="text-gray-800 text-lg mb-2"><strong>Size:</strong> {listing.size} sqm</p>
-              <p class="text-gray-800 text-lg mb-2"><strong>Bedrooms:</strong> {listing.bedrooms}</p>
-              <p class="text-gray-800 text-lg mb-2"><strong>Description:</strong> {listing.desc}</p>
-            </div>
-          </section>
+    <main class="frame">
+      <a href="/property-hub/properties/" class="back">← All homes</a>
+      <section class="listing">
+        <button id="enlarge" aria-label="View larger photo" aria-haspopup="dialog">
+          <img src={listing.image} alt={listing.name} fetchpriority="high" />
+          <span>View photo ↗</span>
+        </button>
+        <div>
+          <p>{listing.type} for {listing.rentOrBuy === 'Rent' ? 'rent' : 'sale'} · {listing.location}</p>
+          <h1>{listing.name}</h1>
+          <strong>{priceLabel(listing)}</strong>
+          <ul class="facts">
+            <li>{listing.bedrooms} bedrooms</li>
+            <li>{listing.bathrooms} {listing.bathrooms === 1 ? 'bathroom' : 'bathrooms'}</li>
+            <li>{listing.size} m²</li>
+          </ul>
+          <p>{listing.desc}</p>
+          <h2>Amenities</h2>
+          <ul class="amenities">
+            {listing.amenities.map(item => <li>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+      <dialog aria-label={listing.name} id="photo-dialog">
+        <form method="dialog"><button class="action">Close photo</button></form>
+        <img src={listing.image} alt={listing.name} loading="lazy" />
+      </dialog>
           <section class="contact-form mt-8">
             <h2 class="font-bold text-2xl text-gray-800 mb-4">Contact Seller</h2>
             <form>
@@ -68,11 +59,30 @@ const listing = listings.find(listing => listing.id.toString() === id);
               <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded-lg">Send Message</button>
             </form>
           </section>
-        </>
-      ) : (
-        <p class="text-center text-gray-500 text-2xl">Loading...</p>
-      )}
     </main>
     <Footer />
+    <script>
+      document.getElementById('enlarge')!.onclick = () => document.querySelector<HTMLDialogElement>('#photo-dialog')!.showModal();
+    </script>
   </body>
 </html>
+<style>
+  .back { display:inline-block; margin:1.5rem 0; font-weight:650; }
+  .back:hover { text-decoration:underline; }
+  .listing { display:grid; grid-template-columns:1.3fr 1fr; gap:4%; align-items:start; }
+  #enlarge { position:relative; cursor:zoom-in; width:100%; }
+  #enlarge img { aspect-ratio:1.3; width:100%; object-fit:cover; border-radius:1.25rem; }
+  #enlarge span { position:absolute; right:1rem; bottom:1rem; border-radius:.6rem; padding:.5rem 1rem; background:white; font-weight:700; font-size:.9rem; }
+  dialog { margin:auto; background:transparent; }
+  dialog img { max-height:80vh; border-radius:1rem; }
+  dialog form { text-align:right; margin-bottom:.5rem; }
+  dialog::backdrop { background:#041b1eee; }
+  h1 { font-size:clamp(2rem,4vw,3.8rem); margin:.5rem 0; }
+  strong { font-size:1.45rem; color:var(--pine); }
+  p { color:#405d58; line-height:1.7; }
+  ul { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .facts { margin:1.5rem 0; padding:1rem 0; border-block:1px solid var(--line); font-weight:700; gap:1.3rem; }
+  .listing h2 { font-size:1.3rem; margin:1.5rem 0 .75rem; }
+  .amenities li { padding:.4rem .8rem; border-radius:.5rem; background:var(--mist); font-size:.9rem; }
+  @media(max-width:850px) { .listing { grid-template-columns:1fr; gap:1.5rem; } }
+</style>
