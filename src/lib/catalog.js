@@ -34,3 +34,12 @@ export function orderedHomes(homes, sort) {
   const sign = direction === 'desc' ? -1 : 1;
   return [...homes].sort((a, b) => sign * (a[key] - b[key]) || a.id - b.id);
 }
+
+export function recommendations(homes, current) {
+  const score = home => Math.abs(home.price - current.price);
+  return homes
+    .filter(home => home.id !== current.id && home.rentOrBuy === current.rentOrBuy)
+    .sort((a, b) => Number(b.type === current.type) - Number(a.type === current.type)
+      || score(a) - score(b) || a.id - b.id)
+    .slice(0, 3);
+}
