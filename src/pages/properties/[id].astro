@@ -1,4 +1,5 @@
 ---
+import { priceLabel } from '../../lib/format';
 import Navbar from '../../components/Navbar.astro';
 import Head from '../../components/Head.astro';
 import Footer from '../../components/Footer.astro';
@@ -43,7 +44,7 @@ const listing = listings.find(listing => listing.id.toString() === id);
           <section class="flex flex-col md:flex-row mb-8">
             <img src={listing.image} alt={listing.name} class="w-full md:w-1/2 rounded-lg" />
             <div class="md:ml-8 mt-4 md:mt-0">
-              <p class="text-gray-800 text-3xl font-bold mb-4">${listing.price}</p>
+              <p class="text-gray-800 text-3xl font-bold mb-4">{priceLabel(listing)}</p>
               <p class="text-gray-800 text-lg mb-2"><strong>Size:</strong> {listing.size} sqm</p>
               <p class="text-gray-800 text-lg mb-2"><strong>Bedrooms:</strong> {listing.bedrooms}</p>
               <p class="text-gray-800 text-lg mb-2"><strong>Description:</strong> {listing.desc}</p>

@@ -1,47 +1,42 @@
 ---
-interface Props {
-    id: number;
-    rentOrBuy: string;
-	title: string;
-    image: string;
-    price: number;
-    category: string;
-    desc: string;
-    size: number;
-    bedrooms: number;
-}
-
-const { id } = Astro.props;
-const { rentOrBuy } = Astro.props;
-const { title } = Astro.props;
-const { image } = Astro.props;
-const { price } = Astro.props;
-const { category } = Astro.props;
-const { desc } = Astro.props;
-const { size } = Astro.props;
-const { bedrooms } = Astro.props;
-
-let mo = "/mo";
-if (rentOrBuy === "Buy") {
-    mo = "";
-}
-
+import { priceLabel } from '../lib/format';
+import type homes from '../data/db.json';
+interface Props { listing: typeof homes[number] }
+const { listing: home } = Astro.props;
 ---
-<a href={"/property-hub/properties/" + id}>
-    <div class="bg-white rounded-lg shadow-xl overflow-hidden relative">
-        <div class="absolute top-4 left-4 bg-black text-white py-1 px-3 rounded">{rentOrBuy}</div>
-        <img src={image} alt="South Sun House" class="w-full h-48 object-cover">
-        <div class="p-6">
-            <p class="text-gray-600">{category}</p>
-            <h3 class="text-xl font-semibold mb-2">{title}</h3>
-            <p class="text-gray-700 mb-4">{desc}</p>
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold text-gray-900">${price}<span class="text-sm font-normal">{mo}</span></div>
-                <div class="flex space-x-4 text-gray-600">
-                    <span class="flex items-center"><svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 4C8.13401 4 5 7.13401 5 11C5 16.25 12 21 12 21C12 21 19 16.25 19 11C19 7.13401 15.866 4 12 4ZM12 14C10.3431 14 9 12.6569 9 11C9 9.34315 10.3431 8 12 8C13.6569 8 15 9.34315 15 11C15 12.6569 13.6569 14 12 14Z"></path></svg>{size}m²</span>
-                    <span class="flex items-center"><svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M9 9H7C5.34315 9 4 10.3431 4 12V19H9V15H15V19H20V12C20 10.3431 18.6569 9 17 9H15H9Z"></path></svg>{bedrooms}</span>
-                </div>
-            </div>
-        </div>
+<article class="home-card">
+  <a href={'/property-hub/properties/' + home.id + '/'}>
+    <div class="photo">
+      <img src={home.image} alt="" loading="lazy" decoding="async" />
+      <span>{home.rentOrBuy === 'Rent' ? 'For rent' : 'For sale'}</span>
     </div>
-</a>
+    <div class="details">
+      <div class="headline"><h3>{home.name}</h3><strong>{priceLabel(home)}</strong></div>
+      <p>{home.location}</p>
+      <ul>
+        <li>{home.bedrooms} beds</li>
+        <li>{home.bathrooms} {home.bathrooms === 1 ? 'bath' : 'baths'}</li>
+        <li>{home.size} m²</li>
+      </ul>
+    </div>
+  </a>
+</article>
+<style>
+  article { position:relative; }
+  a { display:block; border-radius:1rem; }
+  .photo { aspect-ratio: 1.55; position:relative; border-radius:1rem; overflow:hidden; background:var(--mist); }
+  img { width:100%; height:100%; object-fit:cover; }
+  span { position:absolute; top:1rem; left:1rem; padding:.35rem .7rem; font-size:.8rem; font-weight:750; border-radius:.5rem; background:white; }
+  .details { padding:1rem .1rem; }
+  .headline, ul { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .85rem; }
+  .headline { justify-content:space-between; }
+  h3 { font-size:1.28rem; }
+  strong { font-weight:800; color:var(--pine); }
+  p, ul { font-size:.92rem; color:#486360; margin-top:.4rem; }
+  li + li { border-left:1px solid var(--line); padding-left:.85rem; }
+  a:hover h3 { text-decoration:underline; }
+  @media(prefers-reduced-motion:no-preference) {
+    img { transition:transform .35s ease; }
+    a:hover img { transform:scale(1.035); }
+  }
+</style>
