@@ -1,142 +1,182 @@
 [
-        {
-            "id": 1,
-            "name": "Sunset Villa",
-            "location": "California, USA",
-            "price": 1200000,
-            "type": "Villa",
-            "bedrooms": 4,
-            "bathrooms": 3,
-            "size": 3500,
-            "amenities": ["Pool", "Garage", "Garden"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a beautiful apartment in the heart of New York City. It is located in a luxury building with a doorman, gym, and elevator. The apartment has 2 bedrooms, 2 bathrooms, and a spacious living room with a view of the city.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 2,
-            "name": "City Apartment",
-            "location": "New York, USA",
-            "price": 850000,
-            "type": "Apartment",
-            "bedrooms": 2,
-            "bathrooms": 2,
-            "size": 1200,
-            "amenities": ["Gym", "Elevator", "Doorman"],
-            "rentOrBuy": "Rent",
-            "desc": "This is a beautiful apartment in the heart of New York City. It is located in a luxury building with a doorman, gym, and elevator. The apartment has 2 bedrooms, 2 bathrooms, and a spacious living room with a view of the city.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 3,
-            "name": "Country House",
-            "location": "Texas, USA",
-            "price": 600000,
-            "type": "House",
-            "bedrooms": 3,
-            "bathrooms": 2,
-            "size": 2500,
-            "amenities": ["Barn", "Garden", "Garage"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a charming country house located in the heart of Texas. It has 3 bedrooms, 2 bathrooms, a spacious living room, and a beautiful garden. The house also comes with a barn and a garage.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 4,
-            "name": "Beach House",
-            "location": "Florida, USA",
-            "price": 2000000,
-            "type": "House",
-            "bedrooms": 5,
-            "bathrooms": 4,
-            "size": 4000,
-            "amenities": ["Pool", "Beach Access", "Garden"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a stunning beach house located in the heart of Florida. It has 5 bedrooms, 4 bathrooms, a spacious living room, and a beautiful garden. The house also comes with a pool and beach access.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 5,
-            "name": "Mountain Cabin",
-            "location": "Colorado, USA",
-            "price": 500000,
-            "type": "Cabin",
-            "bedrooms": 2,
-            "bathrooms": 1,
-            "size": 1500,
-            "amenities": ["Fireplace", "Deck", "Mountain View"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a cozy mountain cabin located in the heart of Colorado. It has 2 bedrooms, 1 bathroom, a spacious living room, and a beautiful deck with a mountain view. The cabin also comes with a fireplace.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 6,
-            "name": "Lake House",
-            "location": "Michigan, USA",
-            "price": 750000,
-            "type": "House",
-            "bedrooms": 4,
-            "bathrooms": 3,
-            "size": 3000,
-            "amenities": ["Boat Dock", "Deck", "Lake Access"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a beautiful lake house located in the heart of Michigan. It has 4 bedrooms, 3 bathrooms, a spacious living room, and a beautiful deck with lake access. The house also comes with a boat dock.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 7,
-            "name": "City Loft",
-            "location": "Chicago, USA",
-            "price": 1000000,
-            "type": "Loft",
-            "bedrooms": 3,
-            "bathrooms": 2,
-            "size": 2000,
-            "amenities": ["Roof Deck", "Gym", "Elevator"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a stylish city loft located in the heart of Chicago. It has 3 bedrooms, 2 bathrooms, a spacious living room, and a beautiful roof deck with city views. The loft also comes with a gym and elevator.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 8,
-            "name": "Desert Retreat",
-            "location": "Arizona, USA",
-            "price": 400000,
-            "type": "House",
-            "bedrooms": 2,
-            "bathrooms": 1,
-            "size": 1000,
-            "amenities": ["Pool", "Deck", "Mountain View"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a peaceful desert retreat located in the heart of Arizona. It has 2 bedrooms, 1 bathroom, a spacious living room, and a beautiful deck with mountain views. The house also comes with a pool.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 9,
-            "name": "Island Villa",
-            "location": "Hawaii, USA",
-            "price": 3000000,
-            "type": "Villa",
-            "bedrooms": 6,
-            "bathrooms": 5,
-            "size": 5000,
-            "amenities": ["Pool", "Beach Access", "Garden"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a luxurious island villa located in the heart of Hawaii. It has 6 bedrooms, 5 bathrooms, a spacious living room, and a beautiful garden with beach access. The villa also comes with a pool.",
-            "image": "/property-hub/banner-image.jpg"
-        },
-        {
-            "id": 10,
-            "name": "Ranch House",
-            "location": "Montana, USA",
-            "price": 1000000,
-            "type": "House",
-            "bedrooms": 4,
-            "bathrooms": 3,
-            "size": 3500,
-            "amenities": ["Barn", "Garden", "Garage"],
-            "rentOrBuy": "Buy",
-            "desc": "This is a charming ranch house located in the heart of Montana. It has 4 bedrooms, 3 bathrooms, a spacious living room, and a beautiful garden. The house also comes with a barn and a garage.",
-            "image": "/property-hub/banner-image.jpg"
-        }
+  {
+    "id": 1,
+    "name": "Sunset Villa",
+    "location": "California, USA",
+    "price": 1200000,
+    "type": "Villa",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "size": 325,
+    "amenities": [
+      "Pool",
+      "Garage",
+      "Garden"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "Glass doors open from the living room to a private pool. The garden wraps around a four-bedroom home with an attached garage.",
+    "image": "/property-hub/homes/sunset-villa.webp"
+  },
+  {
+    "id": 2,
+    "name": "City Apartment",
+    "location": "New York, USA",
+    "price": 3850,
+    "type": "Apartment",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "size": 112,
+    "amenities": [
+      "Gym",
+      "Elevator",
+      "Doorman"
+    ],
+    "rentOrBuy": "Rent",
+    "desc": "A bright two-bedroom apartment with an open kitchen, elevator access and a gym in the building.",
+    "image": "/property-hub/homes/city-apartment.webp"
+  },
+  {
+    "id": 3,
+    "name": "Country House",
+    "location": "Texas, USA",
+    "price": 600000,
+    "type": "House",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "size": 232,
+    "amenities": [
+      "Barn",
+      "Garden",
+      "Garage"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "A three-bedroom home with a detached barn, a garage and space for a kitchen garden.",
+    "image": "/property-hub/homes/country-house.webp"
+  },
+  {
+    "id": 4,
+    "name": "Beach House",
+    "location": "Florida, USA",
+    "price": 2000000,
+    "type": "House",
+    "bedrooms": 5,
+    "bathrooms": 4,
+    "size": 372,
+    "amenities": [
+      "Pool",
+      "Beach Access",
+      "Garden"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "Five bedrooms and four bathrooms make room for a crowd. The garden connects the pool terrace to a path to the beach.",
+    "image": "/property-hub/homes/beach-house.webp"
+  },
+  {
+    "id": 5,
+    "name": "Mountain Cabin",
+    "location": "Colorado, USA",
+    "price": 500000,
+    "type": "Cabin",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "size": 139,
+    "amenities": [
+      "Fireplace",
+      "Deck",
+      "Mountain View"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "A fireplace warms the living room of this two-bedroom cabin. Step onto the deck for a view of the mountains.",
+    "image": "/property-hub/homes/mountain-cabin.webp"
+  },
+  {
+    "id": 6,
+    "name": "Lake House",
+    "location": "Michigan, USA",
+    "price": 750000,
+    "type": "House",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "size": 279,
+    "amenities": [
+      "Boat Dock",
+      "Deck",
+      "Lake Access"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "A deck leads down to a private boat dock. Four bedrooms and three bathrooms make weekend stays easy.",
+    "image": "/property-hub/homes/lake-house.webp"
+  },
+  {
+    "id": 7,
+    "name": "City Loft",
+    "location": "Chicago, USA",
+    "price": 4200,
+    "type": "Loft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "size": 186,
+    "amenities": [
+      "Roof Deck",
+      "Gym",
+      "Elevator"
+    ],
+    "rentOrBuy": "Rent",
+    "desc": "An open living area and three bedrooms share this loft. The building has an elevator, a gym and a roof deck.",
+    "image": "/property-hub/homes/city-loft.webp"
+  },
+  {
+    "id": 8,
+    "name": "Desert Retreat",
+    "location": "Arizona, USA",
+    "price": 2400,
+    "type": "House",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "size": 93,
+    "amenities": [
+      "Pool",
+      "Deck",
+      "Mountain View"
+    ],
+    "rentOrBuy": "Rent",
+    "desc": "A two-bedroom retreat with a pool and a shaded deck facing the mountains.",
+    "image": "/property-hub/homes/desert-retreat.webp"
+  },
+  {
+    "id": 9,
+    "name": "Island Villa",
+    "location": "Hawaii, USA",
+    "price": 3000000,
+    "type": "Villa",
+    "bedrooms": 6,
+    "bathrooms": 5,
+    "size": 465,
+    "amenities": [
+      "Pool",
+      "Beach Access",
+      "Garden"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "Six bedrooms surround a garden and pool terrace. A private path leads to the beach.",
+    "image": "/property-hub/homes/island-villa.webp"
+  },
+  {
+    "id": 10,
+    "name": "Ranch House",
+    "location": "Montana, USA",
+    "price": 1000000,
+    "type": "House",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "size": 325,
+    "amenities": [
+      "Barn",
+      "Garden",
+      "Garage"
+    ],
+    "rentOrBuy": "Buy",
+    "desc": "A four-bedroom home with a barn, garage and garden on a quiet stretch of ranch land.",
+    "image": "/property-hub/homes/ranch-house.webp"
+  }
 ]

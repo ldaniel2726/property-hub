@@ -22,3 +22,9 @@ test('static export contains every page, listing and photo', () => {
     assert.ok(existsSync(home.image.replace('/property-hub/', 'dist/')), home.image);
   }
 });
+
+test('each home has its own illustration and description', () => {
+  for (const key of ['image', 'desc']) {
+    assert.equal(new Set(homes.map(home => home[key])).size, homes.length);
+  }
+});
