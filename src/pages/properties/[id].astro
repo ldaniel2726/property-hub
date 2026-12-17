@@ -22,6 +22,7 @@ const similar = recommendations(listings, listing);
     <Navbar />
     <main class="frame">
       <a href="/property-hub/properties/" class="back">← All homes</a>
+      <button id="print" class="action">Print listing</button>
       <section class="listing">
         <button id="enlarge" aria-label="View larger photo" aria-haspopup="dialog">
           <img src={listing.image} alt={listing.name} fetchpriority="high" />
@@ -44,6 +45,7 @@ const similar = recommendations(listings, listing);
           </ul>
         </div>
       </section>
+      <p class="source">Sample listing · {new URL(Astro.url.pathname, Astro.site).href}</p>
       <dialog data-photos={JSON.stringify([listing.image, ...listing.gallery])} aria-label={listing.name} id="photo-dialog">
         <form method="dialog"><button class="action">Close photo</button></form>
         <img src={listing.image} alt={listing.name} loading="lazy" />
@@ -71,6 +73,7 @@ const similar = recommendations(listings, listing);
     <Footer />
     <script src="../../lib/recent.js"></script>
     <script>
+      document.getElementById('print')!.onclick = () => window.print();
       const viewer = document.querySelector<HTMLDialogElement>('#photo-dialog')!;
       const images = JSON.parse(viewer.dataset.photos!);
       const image = viewer.querySelector('img')!;
@@ -115,4 +118,17 @@ const similar = recommendations(listings, listing);
   .listing h2 { font-size:1.3rem; margin:1.5rem 0 .75rem; }
   .amenities li { padding:.4rem .8rem; border-radius:.5rem; background:var(--mist); font-size:.9rem; }
   @media(max-width:850px) { .listing { grid-template-columns:1fr; gap:1.5rem; } }
+  #print { float:right; margin:1rem 0; }
+  .listing { clear:both; }
+  .source { display:none; }
+  @media print {
+    @page { margin:15mm; }
+    :global(body > :not(main)), :global(main > :not(.listing):not(.source)),
+    .listing :global(button:not(#enlarge)), .listing #enlarge span { display:none !important; }
+    main { width:100%; margin:0; }
+    .listing { display:block; break-inside:avoid; }
+    #enlarge img { height:75mm; margin-bottom:5mm; }
+    h1 { font-size:24pt; }
+    .source { display:block; margin-top:1rem; font-size:10pt; }
+  }
 </style>
