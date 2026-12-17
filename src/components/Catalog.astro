@@ -1,4 +1,5 @@
 ---
+import MapSearch from './MapSearch.astro';
 import Compare from './Compare.astro';
 import Navbar from './Navbar.astro';
 import Head from './Head.astro';
@@ -31,6 +32,7 @@ const fields = [
         </select>
         <button id="open-filters" class="action" aria-haspopup="dialog">Filters</button>
       </div>
+      <MapSearch />
       <dialog id="filter-modal" aria-labelledby="filter-title">
         <form id="filters">
           <h2 id="filter-title">Filter homes</h2>

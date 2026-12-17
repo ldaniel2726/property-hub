@@ -44,3 +44,5 @@ The [GitHub Actions workflow](.github/workflows/deploy.yml) checks pull requests
 Edit the [sample catalog](src/data/db.json) to change listings. The [shared catalog](src/components/Catalog.astro) powers the property and search pages. Astro generates [individual listing pages](src/pages/properties/%5Bid%5D.astro) at build time.
 
 The [photo credits](PHOTOS.md) link to the illustrative Unsplash images. No listing represents an actual offer.
+
+The area map is rendered from US Atlas states-albers-10m with d3-geo. See [the map license](public/us-atlas-license.txt). Markers indicate approximate areas for fictional listings.

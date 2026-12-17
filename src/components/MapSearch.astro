@@ -1,0 +1,31 @@
+---
+import homes from '../data/db.json';
+const areas: Record<string, [string,number,number]> = {
+  California: ['CA',82,288], 'New York': ['NY',834,172], Texas: ['TX',434,469],
+  Florida: ['FL',768,516], Colorado: ['CO',332,290], Michigan: ['MI',685,162],
+  Chicago: ['CHI',642,242], Arizona: ['AZ',208,382], Hawaii: ['HI',299,573],
+  Montana: ['MT',287,100],
+};
+---
+<details class="areas">
+  <summary>Search on a map</summary>
+  <p>Approximate areas for sample homes. Choose a marker to change the location.</p>
+  <div class="map">
+    {[...new Set(homes.map(home => home.location.split(',')[0]))].map(name => {
+      const [code,x,y] = areas[name];
+      return <button data-area={name} title={name} aria-label={name}
+        style={{left:x/975*100+'%', top:y/610*100+'%'}}>{code}</button>;
+    })}
+  </div>
+  <button id="all-areas">All areas</button>
+</details>
+<style>
+  .areas { margin-top:1rem; border-radius:1rem; padding:1rem; background:var(--mist); }
+  summary { cursor:pointer; font-weight:750; }
+  p { font-size:.9rem; margin:.6rem 0; }
+  .map { margin:auto; max-width:52rem; position:relative; aspect-ratio:975/610; background:url('/property-hub/states.svg') center/contain no-repeat; }
+  .map button { position:absolute; transform:translate(-50%,-50%); background:var(--pine); color:white; border:2px solid white; border-radius:2rem; padding:.45rem; font-size:.8rem; font-weight:750; }
+  .map button:hover, .map button[aria-pressed=true] { background:#924018; z-index:1; }
+  #all-areas { text-decoration:underline; font-weight:700; }
+  @media(max-width:600px) { .map button { font-size:.65rem; padding:.25rem; } }
+</style>
