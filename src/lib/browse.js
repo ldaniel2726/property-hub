@@ -30,6 +30,10 @@ function render() {
     grid.append(card);
   }
   byId('results-counter').textContent = total + (total === 1 ? ' home' : ' homes');
+  if (byId('compare')) {
+    byId('compare').disabled = total < 2;
+    byId('compare-hint').hidden = total >= 2;
+  }
   byId('no-results').hidden = total > 0;
   const count = Object.values(filters).filter(Boolean).length;
   byId('open-filters').textContent = count ? 'Filters (' + count + ')' : 'Filters';
