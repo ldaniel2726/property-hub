@@ -133,3 +133,12 @@ test('listing gallery wraps across sample images', async t => {
   await page.click('#next');
   assert.equal(await page.getAttribute('#photo-dialog img','src'), homes[0].image);
 });
+test('recent listings exclude the current one and can be forgotten', async t => {
+  const page = await visit(t, 'properties/1/');
+  await page.goto(base + 'properties/2/');
+  await page.reload();
+  assert.equal(await page.textContent('#recent nav'), homes[0].name);
+  await page.click('#forget-homes');
+  await page.reload();
+  assert.ok(await page.locator('#recent').isHidden());
+});

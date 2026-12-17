@@ -52,6 +52,11 @@ const similar = recommendations(listings, listing);
           <button id="next" aria-label="Next photo">→</button>
         </div>
       </dialog>
+      <section id="recent" data-home={listing.id} hidden>
+        <h2>Recently viewed</h2>
+        <nav aria-label="Recent homes"></nav>
+        <button id="forget-homes">Clear history</button>
+      </section>
       <Inquiry home={listing.name} />
       {similar.length > 0 && (
         <section class="mt-16">
@@ -63,6 +68,7 @@ const similar = recommendations(listings, listing);
       )}
     </main>
     <Footer />
+    <script src="../../lib/recent.js"></script>
     <script>
       const viewer = document.querySelector<HTMLDialogElement>('#photo-dialog')!;
       const images = JSON.parse(viewer.dataset.photos!);
@@ -85,6 +91,9 @@ const similar = recommendations(listings, listing);
   </body>
 </html>
 <style>
+  #recent { padding:1.5rem; border-radius:1rem; margin-top:2rem; background:var(--mist); }
+  #recent nav { display:flex; flex-wrap:wrap; gap:1rem; margin:.75rem 0; font-weight:700; }
+  #recent button, #recent :global(a:hover) { text-decoration:underline; }
   .back { display:inline-block; margin:1.5rem 0; font-weight:650; }
   .back:hover { text-decoration:underline; }
   .listing { display:grid; grid-template-columns:1.3fr 1fr; gap:4%; align-items:start; }
