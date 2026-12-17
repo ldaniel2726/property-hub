@@ -155,3 +155,11 @@ test('listing search links restore filters, sort and text', async t => {
   await page.reload();
   assert.equal(await page.locator('#searches a').count(), 0);
 });
+test('listing unit prices sort by unrounded monthly rent per area', async t => {
+  const page = await visit(t, 'properties/?mode=Rent');
+  await page.selectOption('#sort', 'unit-desc');
+  const first = page.locator('.listing-item:visible').first();
+  const expected = homes.filter(h => h.rentOrBuy === 'Rent').sort((a,b) => b.price/b.size - a.price/a.size)[0];
+  assert.equal(await first.getAttribute('data-id'), String(expected.id));
+  assert.match(await first.textContent('p'), /m² \/ mo/);
+});
