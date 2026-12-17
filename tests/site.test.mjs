@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import homes from '../src/data/db.json' with { type: 'json' };
+
+test('sample listings have valid identifiers and prices', () => {
+  assert.equal(new Set(homes.map(home => home.id)).size, homes.length);
+  for (const home of homes) {
+    assert.ok(Number.isInteger(home.id) && home.id > 0);
+    assert.ok(home.price > 0 && home.size > 0);
+    assert.ok(['Rent', 'Buy'].includes(home.rentOrBuy));
+  }
+});
+
+test('static export contains every page, listing and photo', () => {
+  for (const path of ['', 'about/', 'contact/', 'properties/', 'search/']) {
+    assert.ok(existsSync('dist/' + path + 'index.html'), path);
+  }
+  for (const home of homes) {
+    const page = readFileSync('dist/properties/' + home.id + '/index.html', 'utf8');
+    assert.ok(page.includes(home.name));
+    assert.ok(existsSync(home.image.replace('/property-hub/', 'dist/')), home.image);
+  }
+});
