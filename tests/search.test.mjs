@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { matches } from '../src/lib/catalog.js';
+import homes from '../src/data/db.json' with { type: 'json' };
+
+const results = (q, filters = {}) => homes.filter(home => matches(home, q, filters));
+test('combine words across name, location and type', () => {
+  assert.equal(results('  VILLA california ')[0].name, 'Sunset Villa');
+  assert.equal(results('house Colorado').length, 0);
+});
+test('include exact boundaries and respect a zero maximum', () => {
+  assert.equal(results('', { 'max-price': '0' }).length, 0);
+  assert.equal(results('', { 'min-price': '3850', 'max-price': '3850' }).length, 1);
+  assert.equal(results('', { 'min-bedrooms': '5', 'max-size': '400' }).length, 1);
+});
