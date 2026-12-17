@@ -1,3 +1,5 @@
+import { unitPrice } from './format.js';
+
 export function matches(home, query, filters) {
   if (filters.mode && home.rentOrBuy !== filters.mode) return false;
   if (filters.type && home.type !== filters.type) return false;
@@ -32,7 +34,8 @@ export function restoreFilters(params, homes) {
 export function orderedHomes(homes, sort) {
   const [key, direction] = sort.split('-');
   const sign = direction === 'desc' ? -1 : 1;
-  return [...homes].sort((a, b) => sign * (a[key] - b[key]) || a.id - b.id);
+  const value = key === 'unit' ? unitPrice : home => home[key];
+  return [...homes].sort((a, b) => sign * (value(a) - value(b)) || a.id - b.id);
 }
 
 export function recommendations(homes, current) {
