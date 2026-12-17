@@ -13,3 +13,11 @@ test('include exact boundaries and respect a zero maximum', () => {
   assert.equal(results('', { 'min-price': '3850', 'max-price': '3850' }).length, 1);
   assert.equal(results('', { 'min-bedrooms': '5', 'max-size': '400' }).length, 1);
 });
+test('rentals with a gym and roof deck', () => {
+  const filters = { mode: 'Rent', 'has-Gym': '1', 'has-Roof Deck': '1' };
+  assert.deepEqual(results('', filters).map(home => home.id), [7]);
+  assert.equal(results('', { ...filters, mode: 'Buy' }).length, 0);
+});
+test('combine home type and bathroom minimum', () => {
+  assert.deepEqual(results('', { type: 'Villa', 'min-bathrooms': '4' }).map(home => home.id), [9]);
+});
