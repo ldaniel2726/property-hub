@@ -60,3 +60,14 @@ test('inquiry drafts on both routes have no submission targets or named contact 
     assert.doesNotMatch(form, / (name|action)=/);
   }
 });
+
+test('each share preview links to its own deployed photo and canonical page', () => {
+  for (const home of homes) {
+    const page = readFileSync('dist/properties/' + home.id + '/index.html', 'utf8');
+    assert.ok(page.includes('href="https://ldaniel2726.github.io/property-hub/properties/' + home.id + '/"'));
+    assert.ok(page.includes('content="https://ldaniel2726.github.io' + home.image + '"'));
+  }
+  for (const route of ['search', 'saved']) {
+    assert.match(readFileSync('dist/' + route + '/index.html', 'utf8'), /content="noindex"/);
+  }
+});

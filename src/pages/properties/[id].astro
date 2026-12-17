@@ -16,7 +16,8 @@ const { listing } = Astro.props;
 const similar = recommendations(listings, listing);
 ---
 <html lang="en">
-  <Head title={listing.name} />
+  <Head title={listing.name} image={listing.image}
+    description={'Sample home in ' + listing.location + ' · ' + priceLabel(listing) + '. ' + listing.desc} />
   <body>
     <Navbar />
     <main class="frame">

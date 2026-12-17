@@ -1,34 +1,31 @@
 ---
 import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
 import Head from '../components/Head.astro';
+import Footer from '../components/Footer.astro';
+import homes from '../data/db.json';
 ---
-
 <html lang="en">
-	<Head title="About"/>
-	<body class="bg-gray-200">	
-		<Navbar/>
-		<section class="container mx-auto p-6">
-			<h1 class="text-4xl font-bold mb-4">About Us</h1>
-			<p class="mb-4">
-				Welcome to Property Hub! We are dedicated to helping you find the perfect property that suits your needs. 
-				Our team of experienced professionals is here to guide you through every step of the process.
-			</p>
-			<h2 class="text-2xl font-semibold mb-2">Our Mission</h2>
-			<p class="mb-4">
-				Our mission is to provide exceptional service and expertise in the real estate market. We strive to make 
-				the buying and selling process as smooth and stress-free as possible.
-			</p>
-			<h2 class="text-2xl font-semibold mb-2">Our Team</h2>
-			<p class="mb-4">
-				Our team consists of knowledgeable and passionate individuals who are committed to helping you achieve your 
-				real estate goals. We pride ourselves on our integrity, professionalism, and dedication to our clients.
-			</p>
-			<h2 class="text-2xl font-semibold mb-2">Contact Us</h2>
-			<p>
-				If you have any questions or would like to learn more about our services, please don't hesitate to <a href="/property-hub/contact" class="text-blue-500 underline">contact us</a>. We look forward to working with you!
-			</p>
-		</section>
-	<Footer/>
-	</body>
+  <Head title="About" description="A guide to sample listings, local favorites and inquiry drafts in the Property Hub demo." />
+  <body>
+    <Navbar/>
+    <main class="frame">
+      <h1>About Property Hub</h1>
+      <p>Explore {homes.length} fictional homes across the United States. The photos illustrate different styles of housing. The listings, locations and prices are sample data.</p>
+      <h2>Find a home</h2>
+      <p>Search by name, location or type. Choose Buy or Rent under Filters to compare purchase prices or monthly rents in US dollars. Floor areas are in square meters.</p>
+      <h2>Compare your favorites</h2>
+      <p>Select the heart on two or more homes, then open <a href="/property-hub/saved/">Saved</a>. Favorites stay in this browser until you remove them or clear site data.</p>
+      <h2>Try an inquiry</h2>
+      <p>Open any listing to preview and copy a message. Drafts stay on the page. This demo has no agents, email delivery or booking service.</p>
+      <a class="action mt-8" href="/property-hub/properties/">Browse all homes</a>
+    </main>
+    <Footer/>
+  </body>
 </html>
+<style>
+  main { max-width:46rem; margin-block:clamp(2rem,6vw,5rem); }
+  h1 { font-size:clamp(2.4rem,5vw,4rem); }
+  h2 { font-size:1.55rem; margin-top:2rem; }
+  p { color:#405d58; line-height:1.8; margin-top:.75rem; }
+  p a { text-decoration:underline; }
+</style>
