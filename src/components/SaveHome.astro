@@ -1,0 +1,13 @@
+---
+const { listing } = Astro.props;
+---
+<button type="button" class="save" data-save={listing.id} aria-label={'Save ' + listing.name} aria-pressed="false">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z" />
+  </svg>
+</button>
+<style>
+  button { background:white; color:var(--pine); border:1px solid var(--line); display:grid; place-items:center; width:42px; height:42px; border-radius:50%; }
+  button:hover { background:var(--mist); }
+  [aria-pressed=true] svg { fill:currentColor; }
+</style>

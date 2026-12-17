@@ -1,5 +1,6 @@
 ---
 import { priceLabel } from '../lib/format';
+import SaveHome from './SaveHome.astro';
 import type homes from '../data/db.json';
 interface Props { listing: typeof homes[number] }
 const { listing: home } = Astro.props;
@@ -20,8 +21,10 @@ const { listing: home } = Astro.props;
       </ul>
     </div>
   </a>
+  <div class="favorite"><SaveHome listing={home} /></div>
 </article>
 <style>
+  .favorite { position:absolute; right:.8rem; top:.8rem; }
   article { position:relative; }
   a { display:block; border-radius:1rem; }
   .photo { aspect-ratio: 1.55; position:relative; border-radius:1rem; overflow:hidden; background:var(--mist); }

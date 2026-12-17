@@ -1,5 +1,6 @@
 ---
 import { priceLabel } from '../../lib/format';
+import SaveHome from '../../components/SaveHome.astro';
 import Navbar from '../../components/Navbar.astro';
 import Head from '../../components/Head.astro';
 import Footer from '../../components/Footer.astro';
@@ -24,7 +25,7 @@ const { listing } = Astro.props;
         <div>
           <p>{listing.type} for {listing.rentOrBuy === 'Rent' ? 'rent' : 'sale'} · {listing.location}</p>
           <h1>{listing.name}</h1>
-          <strong>{priceLabel(listing)}</strong>
+          <div class="flex items-center gap-4"><strong>{priceLabel(listing)}</strong><SaveHome listing={listing} /></div>
           <ul class="facts">
             <li>{listing.bedrooms} bedrooms</li>
             <li>{listing.bathrooms} {listing.bathrooms === 1 ? 'bathroom' : 'bathrooms'}</li>
