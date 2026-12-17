@@ -3,6 +3,7 @@ import { priceLabel } from '../../lib/format';
 import SaveHome from '../../components/SaveHome.astro';
 import ListingItem from '../../components/ListingItem.astro';
 import { recommendations } from '../../lib/catalog';
+import Inquiry from '../../components/Inquiry.astro';
 import Navbar from '../../components/Navbar.astro';
 import Head from '../../components/Head.astro';
 import Footer from '../../components/Footer.astro';
@@ -45,24 +46,7 @@ const similar = recommendations(listings, listing);
         <form method="dialog"><button class="action">Close photo</button></form>
         <img src={listing.image} alt={listing.name} loading="lazy" />
       </dialog>
-          <section class="contact-form mt-8">
-            <h2 class="font-bold text-2xl text-gray-800 mb-4">Contact Seller</h2>
-            <form>
-              <div class="mb-4">
-                <label for="name" class="block text-gray-800 font-bold mb-2">Name:</label>
-                <input type="text" id="name" class="border p-2 rounded-lg w-full" required />
-              </div>
-              <div class="mb-4">
-                <label for="email" class="block text-gray-800 font-bold mb-2">Email:</label>
-                <input type="email" id="email" class="border p-2 rounded-lg w-full" required />
-              </div>
-              <div class="mb-4">
-                <label for="message" class="block text-gray-800 font-bold mb-2">Message:</label>
-                <textarea id="message" class="border p-2 rounded-lg w-full" rows="4" required></textarea>
-              </div>
-              <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded-lg">Send Message</button>
-            </form>
-          </section>
+      <Inquiry home={listing.name} />
       {similar.length > 0 && (
         <section class="mt-16">
           <h2 class="text-3xl mb-6">{listing.rentOrBuy === 'Rent' ? 'Other rentals' : 'More homes for sale'}</h2>

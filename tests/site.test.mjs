@@ -51,3 +51,12 @@ test('detail pages include location, bathrooms and all amenities', () => {
     for (const item of home.amenities) assert.ok(page.includes(item));
   }
 });
+
+test('inquiry drafts on both routes have no submission targets or named contact fields', () => {
+  for (const route of ['contact', 'properties/1']) {
+    const page = readFileSync('dist/' + route + '/index.html', 'utf8');
+    const form = page.match(/<form id="inquiry".*?<\/form>/s)[0];
+    assert.match(form, /Preview message/);
+    assert.doesNotMatch(form, / (name|action)=/);
+  }
+});
