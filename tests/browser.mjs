@@ -1,0 +1,117 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { resolve, sep } from 'node:path';
+import homes from '../src/data/db.json' with { type: 'json' };
+
+const base = process.env.HUB_URL || 'https://hub.test/property-hub/';
+let browser;
+before(async () => { browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL }); });
+after(async () => browser?.close());
+
+async function visit(t, route = '', width = 1280) {
+  const page = await browser.newPage({ viewport: { width, height: 830 } });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400) errors.push(response.url());
+  });
+  t.after(async () => {
+    await page.close();
+    assert.deepEqual(errors, []);
+  });
+  if (!process.env.HUB_URL) {
+    await page.route('**/*', request => {
+      const url = new URL(request.request().url());
+      if (!url.href.startsWith(base)) return request.abort();
+      const path = resolve('dist', url.pathname.slice('/property-hub/'.length) + (url.pathname.endsWith('/') ? 'index.html' : ''));
+      if (!path.startsWith(resolve('dist') + sep)) return request.abort();
+      return request.fulfill({ path });
+    });
+  }
+  await page.goto(base + route);
+  return page;
+}
+
+test('location and transaction survive navigation, sorting and reload', async t => {
+  const page = await visit(t);
+  await page.locator('[name=mode]').selectOption('Rent');
+  await page.locator('[name=q]').fill('Chicago');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await page.waitForURL('**/search/?**');
+  await page.getByText('1 home', { exact: true }).waitFor();
+  await page.locator('#sort').selectOption('price-desc');
+  await page.reload();
+  await page.getByText('1 home', { exact: true }).waitFor();
+  assert.equal(await page.locator('#sort').inputValue(), 'price-desc');
+  assert.equal(await page.locator('.listing-item:visible h3').innerText(), 'City Loft');
+});
+
+test('phone filters handle cancellation, zero bounds, empty states and amenities', async t => {
+  const page = await visit(t, 'properties/', 360);
+  await page.click('#menu-button');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#nav-links').isVisible(), false);
+  await page.click('#open-filters');
+  await page.fill('#min-price', '100');
+  await page.fill('#max-price', '10');
+  await page.click('#apply-filters');
+  assert.ok(await page.locator('dialog').isVisible());
+  await page.keyboard.press('Escape');
+  await page.click('#open-filters');
+  assert.equal(await page.inputValue('#min-price'), '');
+  await page.fill('#max-price', '0');
+  await page.click('#apply-filters');
+  await page.click('#reset-search');
+  await page.click('#open-filters');
+  await page.getByLabel('Gym', { exact: true }).check();
+  await page.click('#apply-filters');
+  await page.reload();
+  await page.getByText('2 homes', { exact: true }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('shortlist persists and the comparison shows only saved homes', async t => {
+  const page = await visit(t, 'properties/');
+  for (const id of [1, 5]) await page.click('[data-save="' + id + '"]');
+  await page.getByRole('link', { name: 'Saved (2)' }).click();
+  await page.click('#compare');
+  assert.deepEqual(await page.locator('thead a:visible').allTextContents(), ['Sunset Villa', 'Mountain Cabin']);
+  await page.keyboard.press('Escape');
+  await page.click('[data-save="1"]');
+  await page.reload();
+  await page.getByText('1 home', { exact: true }).waitFor();
+  assert.ok(await page.locator('#compare').isDisabled());
+});
+
+test('preview and inquiry draft work without a form submission', async t => {
+  const page = await visit(t, 'properties/5/', 375);
+  await page.click('#enlarge');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('dialog').isVisible(), false);
+  const url = page.url();
+  await page.fill('#name', 'Sample Visitor');
+  await page.fill('#email', 'guest@example.org');
+  await page.fill('#message', 'Can I visit on Friday?');
+  await page.click('#preview');
+  assert.match(await page.inputValue('#output'), /Mountain Cabin[\s\S]*Friday/);
+  assert.equal(page.url(), url);
+  await page.fill('#message', 'Changed');
+  assert.ok(await page.locator('#draft').isHidden());
+});
+
+test('all pages fit a narrow viewport and every local image decodes', async t => {
+  const page = await visit(t, '', 320);
+  for (const route of ['', 'contact/', 'saved/', 'properties/', 'about/', 'search/', ...homes.map(home => 'properties/' + home.id + '/')]) {
+    if (route) await page.goto(base + route);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(Array.from(document.images, image => {
+        image.loading = 'eager';
+        return image.decode();
+      }));
+    });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route);
+  }
+});
