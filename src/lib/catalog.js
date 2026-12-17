@@ -14,3 +14,23 @@ export function matches(home, query, filters) {
   }
   return true;
 }
+
+export function restoreFilters(params, homes) {
+  const values = {};
+  const amenities = new Set(homes.flatMap(home => home.amenities));
+  for (const [key, value] of params) {
+    if (!value) continue;
+    if (key === 'mode' && ['Buy', 'Rent'].includes(value)) values.mode = value;
+    if (key === 'type' && homes.some(home => home.type === value)) values.type = value;
+    if (key.startsWith('has-') && amenities.has(key.slice(4)) && value === '1') values[key] = value;
+    if (/^(min-(price|size|bedrooms|bathrooms)|max-(price|size))$/.test(key)
+        && /^\d+$/.test(value) && Number.isSafeInteger(Number(value))) values[key] = value;
+  }
+  return values;
+}
+
+export function orderedHomes(homes, sort) {
+  const [key, direction] = sort.split('-');
+  const sign = direction === 'desc' ? -1 : 1;
+  return [...homes].sort((a, b) => sign * (a[key] - b[key]) || a.id - b.id);
+}

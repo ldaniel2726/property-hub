@@ -1,5 +1,5 @@
 import homes from '../data/db.json';
-import { matches } from './catalog.js';
+import { matches, orderedHomes, restoreFilters } from './catalog.js';
 
 const byId = id => document.getElementById(id);
 const search = byId('search-bar');
@@ -12,7 +12,16 @@ let filters = {};
 
 function render() {
   let total = 0;
-  const ordered = [...homes].sort((a, b) => a[sort.value] - b[sort.value]);
+  const params = new URLSearchParams();
+  if (search.value) params.set('q', search.value);
+  if (sort.value !== 'price') params.set('sort', sort.value);
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) params.set(key, value);
+  }
+  const url = new URL(location.href);
+  url.search = params.toString();
+  if (url.href !== location.href) history.replaceState(null, '', url);
+  const ordered = orderedHomes(homes, sort.value);
   for (const home of ordered) {
     const card = cards.get(home.id);
     card.hidden = !matches(home, search.value, filters);
@@ -54,7 +63,7 @@ form.onsubmit = event => {
       return;
     }
   }
-  filters = next;
+  filters = restoreFilters(new URLSearchParams(next), homes);
   dialog.close();
   render();
 };
@@ -66,4 +75,13 @@ byId('reset-search').onclick = () => {
 };
 sort.onchange = render;
 search.oninput = render;
-render();
+function restore() {
+  const params = new URLSearchParams(location.search);
+  filters = restoreFilters(params, homes);
+  search.value = params.get('q') || '';
+  sort.value = params.get('sort') || 'price';
+  if (!sort.value) sort.value = 'price';
+  render();
+}
+window.addEventListener('pageshow', restore);
+restore();
