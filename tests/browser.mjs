@@ -163,3 +163,11 @@ test('listing unit prices sort by unrounded monthly rent per area', async t => {
   assert.equal(await first.getAttribute('data-id'), String(expected.id));
   assert.match(await first.textContent('p'), /m² \/ mo/);
 });
+test('printed listing excludes private drafts and navigation', async t => {
+  const page = await visit(t, 'properties/1/');
+  await page.emulateMedia({ media: 'print' });
+  assert.ok(await page.locator('.inquiry').isHidden());
+  assert.ok(await page.locator('#print').isHidden());
+  assert.ok(await page.locator('h1').isVisible());
+  assert.match(await page.textContent('.source'), /github.io\/property-hub\/properties\/1\//);
+});
