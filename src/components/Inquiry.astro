@@ -1,0 +1,74 @@
+---
+interface Props { home?: string }
+const { home } = Astro.props;
+---
+<section class="inquiry">
+  <div>
+    <h2>{home ? 'Ask about ' + home : 'Write an inquiry'}</h2>
+    <p>Preview and copy your message here. This demo keeps the draft on this page and sends nothing.</p>
+  </div>
+  <form id="inquiry" data-home={home}>
+    <label>Name <input class="field" id="name" autocomplete="name" maxlength="100" required pattern=".*\S.*" /></label>
+    <label>Email <input class="field" id="email" autocomplete="email" type="email" required /></label>
+    <label class="wide">Message
+      <textarea class="field" id="message" rows="4" placeholder="When could I arrange a viewing?" maxlength="2000" required></textarea>
+    </label>
+    <button class="action" disabled id="preview">Preview message</button>
+    <noscript>Enable JavaScript to preview a draft.</noscript>
+    <div id="draft" class="wide" hidden>
+      <label>Your draft<textarea class="field" id="output" readonly rows="6"></textarea></label>
+      <button class="action" type="button" id="copy">Copy message</button>
+      <span role="status"></span>
+    </div>
+  </form>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#inquiry')!;
+  const message = form.querySelector<HTMLTextAreaElement>('#message')!;
+  const draft = form.querySelector<HTMLElement>('#draft')!;
+  const output = form.querySelector<HTMLTextAreaElement>('#output')!;
+  const status = draft.querySelector('span')!;
+  form.querySelector<HTMLButtonElement>('#preview')!.disabled = false;
+  form.oninput = () => {
+    message.setCustomValidity('');
+    draft.hidden = true;
+    output.value = '';
+    status.textContent = '';
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!message.value.trim()) {
+      message.setCustomValidity('Enter a message.');
+      message.reportValidity();
+      return;
+    }
+    const subject = form.dataset.home ? 'Inquiry about ' + form.dataset.home : 'Property inquiry';
+    const name = form.querySelector<HTMLInputElement>('#name')!.value.trim();
+    const email = form.querySelector<HTMLInputElement>('#email')!.value;
+    output.value = [subject, '', message.value.trim(), '', name, email].join('\n');
+    draft.hidden = false;
+    output.focus();
+  };
+  document.getElementById('copy')!.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      status.textContent = 'Copied.';
+    } catch {
+      output.select();
+      status.textContent = 'Use your device’s copy command.';
+    }
+  };
+</script>
+<style>
+  .inquiry { display:grid; grid-template-columns:1fr 1.65fr; gap:2rem; background:var(--mist); padding:clamp(1.25rem,4vw,3rem); border-radius:1rem; margin-top:3rem; }
+  form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .wide, button { grid-column:1/-1; }
+  button { justify-self:start; }
+  label { font-weight:650; }
+  .field { font-weight:450; margin-top:.4rem; }
+  h2 { font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:1rem; }
+  p { line-height:1.75; }
+  #output { margin-bottom:.8rem; }
+  span { margin-left:.5rem; }
+  @media(max-width:760px) { .inquiry, form { grid-template-columns:minmax(0,1fr); } }
+</style>
