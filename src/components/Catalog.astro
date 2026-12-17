@@ -33,6 +33,11 @@ const fields = [
         <button id="open-filters" class="action" aria-haspopup="dialog">Filters</button>
       </div>
       <MapSearch />
+      <section class="searches">
+        <button id="save-search">Save this search</button>
+        <span id="saved-note" role="status"></span>
+        <div id="searches"></div>
+      </section>
       <dialog id="filter-modal" aria-labelledby="filter-title">
         <form id="filters">
           <h2 id="filter-title">Filter homes</h2>
@@ -73,9 +78,13 @@ const fields = [
     </main>
     <Footer/>
     <script src="../lib/browse.js"></script>
+    <script src="../lib/searches.js"></script>
   </body>
 </html>
 <style>
+  .searches { margin-top:1rem; }
+  .searches :global(button) { font-weight:700; color:var(--pine); text-decoration:underline; }
+  .searches :global(p) { display:flex; gap:1rem; justify-content:space-between; margin:.6rem 0; overflow-wrap:anywhere; }
   main { min-height:70vh; }
   h1 { font-size:clamp(2.2rem,5vw,3.8rem); margin:2rem 0; }
   .toolbar { display:grid; grid-template-columns:1fr auto auto; gap:.75rem; }
