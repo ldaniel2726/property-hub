@@ -5,6 +5,7 @@ const activeSection = section === 'search' ? 'properties' : section;
 const links = [
     { slug: '', label: 'Home' },
     { slug: 'properties', label: 'Properties' },
+    { slug: 'saved', label: 'Saved' },
     { slug: 'about', label: 'About' },
     { slug: 'contact', label: 'Contact' },
 ].map(({ slug, label }) => ({
@@ -20,10 +21,13 @@ const links = [
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
     </button>
     <nav id="nav-links" aria-label="Main">
-        {links.map(({ label, href, active }) => <a href={href} aria-current={active ? 'location' : undefined}>{label}</a>)}
+        {links.map(({ label, href, active }) => <a href={href} aria-current={active ? 'location' : undefined}>{label}{label === 'Saved' && <span data-saved-count></span>}</a>)}
     </nav>
+    <p hidden role="status" data-storage-warning>Storage is unavailable. Changes last only on this page.</p>
 </header>
 <script>
+    import { connectSaved } from '../lib/saved';
+    connectSaved();
     const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
     const expand = (value: boolean) => button.setAttribute('aria-expanded', String(value));
     button.onclick = () => expand(button.getAttribute('aria-expanded') !== 'true');

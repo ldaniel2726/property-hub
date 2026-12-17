@@ -1,3 +1,4 @@
+import { saved } from './saved.js';
 import homes from '../data/db.json';
 import { matches, orderedHomes, restoreFilters } from './catalog.js';
 
@@ -24,7 +25,7 @@ function render() {
   const ordered = orderedHomes(homes, sort.value);
   for (const home of ordered) {
     const card = cards.get(home.id);
-    card.hidden = !matches(home, search.value, filters);
+    card.hidden = (grid.dataset.savedOnly === 'yes' && !saved.has(home.id)) || !matches(home, search.value, filters);
     if (!card.hidden) total++;
     grid.append(card);
   }
@@ -73,6 +74,7 @@ byId('reset-search').onclick = () => {
   render();
   search.focus();
 };
+window.addEventListener('savedchange', render);
 sort.onchange = render;
 search.oninput = render;
 function restore() {

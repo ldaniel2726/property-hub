@@ -15,7 +15,8 @@ const fields = [
   <body>
     <Navbar/>
     <main class="frame">
-      <h1>Explore homes</h1>
+      <h1>{Astro.props.savedOnly ? 'Saved homes' : 'Explore homes'}</h1>
+      {Astro.props.savedOnly && <p class="mb-5">Your shortlist is stored in this browser.</p>}
       <div class="toolbar">
         <input id="search-bar" class="field" type="search" aria-label="Search homes" placeholder="Search by name, location or type" />
         <select id="sort" class="field" aria-label="Sort by">
@@ -59,9 +60,10 @@ const fields = [
       <p id="results-counter" role="status">{homes.length} homes</p>
       <section id="no-results" hidden>
         <h2>No matching homes</h2>
-        <button id="reset-search" class="action">Show all homes</button>
+        {Astro.props.savedOnly && <p class="mb-4"><a class="underline" href="/property-hub/properties/">Browse homes</a> and use the heart to save them.</p>}
+        <button id="reset-search" class="action">Clear search</button>
       </section>
-      <div id="listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div data-saved-only={Astro.props.savedOnly ? "yes" : "no"} id="listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {homes.map(listing => <div class="listing-item" data-id={listing.id}><ListingItem listing={listing} /></div>)}
       </div>
     </main>
