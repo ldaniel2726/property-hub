@@ -1,6 +1,8 @@
 ---
 import { priceLabel } from '../../lib/format';
 import SaveHome from '../../components/SaveHome.astro';
+import ListingItem from '../../components/ListingItem.astro';
+import { recommendations } from '../../lib/catalog';
 import Navbar from '../../components/Navbar.astro';
 import Head from '../../components/Head.astro';
 import Footer from '../../components/Footer.astro';
@@ -10,6 +12,7 @@ export function getStaticPaths() {
   return listings.map(listing => ({ params: { id: String(listing.id) }, props: { listing } }));
 }
 const { listing } = Astro.props;
+const similar = recommendations(listings, listing);
 ---
 <html lang="en">
   <Head title={listing.name} />
@@ -60,6 +63,14 @@ const { listing } = Astro.props;
               <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded-lg">Send Message</button>
             </form>
           </section>
+      {similar.length > 0 && (
+        <section class="mt-16">
+          <h2 class="text-3xl mb-6">{listing.rentOrBuy === 'Rent' ? 'Other rentals' : 'More homes for sale'}</h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {similar.map(home => <ListingItem listing={home} />)}
+          </div>
+        </section>
+      )}
     </main>
     <Footer />
     <script>

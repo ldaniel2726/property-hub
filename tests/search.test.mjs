@@ -32,3 +32,14 @@ test('sort direction and stable ties do not mutate the source', () => {
   assert.equal(orderedHomes(homes, 'price')[0].id, 8);
   assert.equal(homes[0].id, 1);
 });
+
+import { recommendations } from '../src/lib/catalog.js';
+test('similar listings stay in the same market and exclude the open listing', () => {
+  for (const home of homes) {
+    const similar = recommendations(homes, home);
+    assert.ok(similar.length > 0 && similar.length <= 3);
+    assert.ok(similar.every(other => other.id !== home.id && other.rentOrBuy === home.rentOrBuy));
+  }
+  assert.equal(recommendations(homes, homes[0])[0].name, 'Island Villa');
+  assert.deepEqual(recommendations([homes[0]], homes[0]), []);
+});
