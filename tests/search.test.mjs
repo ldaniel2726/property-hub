@@ -21,3 +21,14 @@ test('rentals with a gym and roof deck', () => {
 test('combine home type and bathroom minimum', () => {
   assert.deepEqual(results('', { type: 'Villa', 'min-bathrooms': '4' }).map(home => home.id), [9]);
 });
+
+import { restoreFilters, orderedHomes } from '../src/lib/catalog.js';
+test('URL filters discard unknown controls and invalid bounds', () => {
+  const params = new URLSearchParams('mode=Rent&has-Roof+Deck=1&max-size=-2&min-price=0&unknown=a&type=fake');
+  assert.deepEqual(restoreFilters(params, homes), {mode:'Rent','has-Roof Deck':'1','min-price':'0'});
+});
+test('sort direction and stable ties do not mutate the source', () => {
+  assert.equal(orderedHomes(homes, 'size-desc')[0].id, 9);
+  assert.equal(orderedHomes(homes, 'price')[0].id, 8);
+  assert.equal(homes[0].id, 1);
+});

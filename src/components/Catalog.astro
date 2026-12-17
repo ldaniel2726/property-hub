@@ -19,9 +19,12 @@ const fields = [
       <div class="toolbar">
         <input id="search-bar" class="field" type="search" aria-label="Search homes" placeholder="Search by name, location or type" />
         <select id="sort" class="field" aria-label="Sort by">
-          <option value="price">Price</option>
-          <option value="size">Floor area</option>
-          <option value="bedrooms">Bedrooms</option>
+          <option value="price">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="size">Smallest first</option>
+          <option value="size-desc">Largest first</option>
+          <option value="bedrooms">Fewest bedrooms</option>
+          <option value="bedrooms-desc">Most bedrooms</option>
         </select>
         <button id="open-filters" class="action" aria-haspopup="dialog">Filters</button>
       </div>
