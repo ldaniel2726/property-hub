@@ -142,3 +142,16 @@ test('recent listings exclude the current one and can be forgotten', async t => 
   await page.reload();
   assert.ok(await page.locator('#recent').isHidden());
 });
+test('listing search links restore filters, sort and text', async t => {
+  const page = await visit(t, 'properties/?q=Texas&sort=size&mode=Buy');
+  await page.click('#save-search');
+  await page.click('#save-search');
+  await page.fill('#search-bar', 'California');
+  await page.click('#searches a');
+  await page.waitForURL(/q=Texas/);
+  assert.equal(await page.inputValue('#sort'), 'size');
+  assert.match(page.url(), /mode=Buy/);
+  await page.click('#searches button');
+  await page.reload();
+  assert.equal(await page.locator('#searches a').count(), 0);
+});
