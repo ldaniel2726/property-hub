@@ -15,7 +15,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "Glass doors open from the living room to a private pool. The garden wraps around a four-bedroom home with an attached garage.",
-    "image": "/property-hub/homes/sunset-villa.webp"
+    "image": "/property-hub/homes/sunset-villa.webp",
+    "gallery": [
+      "/property-hub/homes/sample-4.webp",
+      "/property-hub/homes/sample-8.webp"
+    ]
   },
   {
     "id": 2,
@@ -33,7 +37,11 @@
     ],
     "rentOrBuy": "Rent",
     "desc": "A bright two-bedroom apartment with an open kitchen, elevator access and a gym in the building.",
-    "image": "/property-hub/homes/city-apartment.webp"
+    "image": "/property-hub/homes/city-apartment.webp",
+    "gallery": [
+      "/property-hub/homes/sample-7.webp",
+      "/property-hub/homes/sample-14.webp"
+    ]
   },
   {
     "id": 3,
@@ -51,7 +59,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "A three-bedroom home with a detached barn, a garage and space for a kitchen garden.",
-    "image": "/property-hub/homes/country-house.webp"
+    "image": "/property-hub/homes/country-house.webp",
+    "gallery": [
+      "/property-hub/homes/sample-14.webp",
+      "/property-hub/homes/sample-17.webp"
+    ]
   },
   {
     "id": 4,
@@ -69,7 +81,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "Five bedrooms and four bathrooms make room for a crowd. The garden connects the pool terrace to a path to the beach.",
-    "image": "/property-hub/homes/beach-house.webp"
+    "image": "/property-hub/homes/beach-house.webp",
+    "gallery": [
+      "/property-hub/homes/sample-8.webp",
+      "/property-hub/homes/sample-4.webp"
+    ]
   },
   {
     "id": 5,
@@ -87,7 +103,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "A fireplace warms the living room of this two-bedroom cabin. Step onto the deck for a view of the mountains.",
-    "image": "/property-hub/homes/mountain-cabin.webp"
+    "image": "/property-hub/homes/mountain-cabin.webp",
+    "gallery": [
+      "/property-hub/homes/sample-6.webp",
+      "/property-hub/homes/sample-17.webp"
+    ]
   },
   {
     "id": 6,
@@ -105,7 +125,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "A deck leads down to a private boat dock. Four bedrooms and three bathrooms make weekend stays easy.",
-    "image": "/property-hub/homes/lake-house.webp"
+    "image": "/property-hub/homes/lake-house.webp",
+    "gallery": [
+      "/property-hub/homes/sample-6.webp",
+      "/property-hub/homes/sample-7.webp"
+    ]
   },
   {
     "id": 7,
@@ -123,7 +147,11 @@
     ],
     "rentOrBuy": "Rent",
     "desc": "An open living area and three bedrooms share this loft. The building has an elevator, a gym and a roof deck.",
-    "image": "/property-hub/homes/city-loft.webp"
+    "image": "/property-hub/homes/city-loft.webp",
+    "gallery": [
+      "/property-hub/homes/sample-7.webp",
+      "/property-hub/homes/sample-17.webp"
+    ]
   },
   {
     "id": 8,
@@ -141,7 +169,11 @@
     ],
     "rentOrBuy": "Rent",
     "desc": "A two-bedroom retreat with a pool and a shaded deck facing the mountains.",
-    "image": "/property-hub/homes/desert-retreat.webp"
+    "image": "/property-hub/homes/desert-retreat.webp",
+    "gallery": [
+      "/property-hub/homes/sample-4.webp",
+      "/property-hub/homes/sample-14.webp"
+    ]
   },
   {
     "id": 9,
@@ -159,7 +191,11 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "Six bedrooms surround a garden and pool terrace. A private path leads to the beach.",
-    "image": "/property-hub/homes/island-villa.webp"
+    "image": "/property-hub/homes/island-villa.webp",
+    "gallery": [
+      "/property-hub/homes/sample-8.webp",
+      "/property-hub/homes/sample-6.webp"
+    ]
   },
   {
     "id": 10,
@@ -177,6 +213,10 @@
     ],
     "rentOrBuy": "Buy",
     "desc": "A four-bedroom home with a barn, garage and garden on a quiet stretch of ranch land.",
-    "image": "/property-hub/homes/ranch-house.webp"
+    "image": "/property-hub/homes/ranch-house.webp",
+    "gallery": [
+      "/property-hub/homes/sample-17.webp",
+      "/property-hub/homes/sample-14.webp"
+    ]
   }
 ]
