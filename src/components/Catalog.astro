@@ -1,0 +1,72 @@
+---
+import Navbar from './Navbar.astro';
+import Head from './Head.astro';
+import ListingItem from './ListingItem.astro';
+import homes from '../data/db.json';
+import Footer from './Footer.astro';
+const fields = [
+  ['min-price', 'Min price ($)'], ['max-price', 'Max price ($)'],
+  ['min-size', 'Min area (m²)'], ['max-size', 'Max area (m²)'],
+  ['min-bedrooms', 'Min bedrooms'],
+];
+---
+<html lang="en">
+  <Head title={Astro.props.title} />
+  <body>
+    <Navbar/>
+    <main class="frame">
+      <h1>Explore homes</h1>
+      <div class="toolbar">
+        <input id="search-bar" class="field" type="search" aria-label="Search homes" placeholder="Search by name, location or type" />
+        <select id="sort" class="field" aria-label="Sort by">
+          <option value="price">Price</option>
+          <option value="size">Floor area</option>
+          <option value="bedrooms">Bedrooms</option>
+        </select>
+        <button id="open-filters" class="action" aria-haspopup="dialog">Filters</button>
+      </div>
+      <dialog id="filter-modal" aria-labelledby="filter-title">
+        <form id="filters">
+          <h2 id="filter-title">Filter homes</h2>
+          <div class="fields">
+            {fields.map(([id,label]) => <label>{label}<input class="field" id={id} name={id} type="number" min="0" placeholder="Any" /></label>)}
+          </div>
+          <div class="buttons">
+            <button type="button" id="clear-filters">Reset filters</button>
+            <button type="button" id="close-filters">Cancel</button>
+            <button id="apply-filters" class="action">Apply filters</button>
+          </div>
+        </form>
+      </dialog>
+      <p id="results-counter" role="status">{homes.length} homes</p>
+      <section id="no-results" hidden>
+        <h2>No matching homes</h2>
+        <button id="reset-search" class="action">Show all homes</button>
+      </section>
+      <div id="listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {homes.map(listing => <div class="listing-item" data-id={listing.id}><ListingItem listing={listing} /></div>)}
+      </div>
+    </main>
+    <Footer/>
+    <script src="../lib/browse.js"></script>
+  </body>
+</html>
+<style>
+  main { min-height:70vh; }
+  h1 { font-size:clamp(2.2rem,5vw,3.8rem); margin:2rem 0; }
+  .toolbar { display:grid; grid-template-columns:1fr auto auto; gap:.75rem; }
+  #results-counter { margin:1.75rem 0 1rem; font-weight:700; }
+  dialog { margin:auto; width:min(94vw,34rem); border-radius:1rem; padding:clamp(1rem,4vw,2rem); color:var(--ink); }
+  dialog::backdrop { background:#0b252696; }
+  .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  label { font-size:.9rem; font-weight:650; }
+  label input { margin-top:.4rem; }
+  h2 { font-size:1.5rem; margin-bottom:1.2rem; }
+  .buttons { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-top:1.5rem; }
+  #clear-filters { margin-right:auto; text-decoration:underline; }
+  #no-results { padding:3rem 1rem; background:var(--mist); text-align:center; border-radius:1rem; }
+  @media(max-width:680px) {
+    .toolbar { grid-template-columns:1fr auto; }
+    #search-bar { grid-column:1/-1; }
+  }
+</style>
