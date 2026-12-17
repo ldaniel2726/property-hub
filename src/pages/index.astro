@@ -5,27 +5,29 @@ import BannerWithSearch from '../components/BannerWithSearch.astro';
 import Footer from '../components/Footer.astro';
 import ListingItem from '../components/ListingItem.astro';
 import listings from '../data/db.json';
-
-const randomListings = listings.sort(() => 0.5 - Math.random()).slice(0, 2);
+const featured = listings.filter(listing => [1, 5, 7].includes(listing.id));
 ---
-
 <html lang="en">
-	<Head title="Home"/>
-	<body class="bg-gray-200">
-		<div class="h-dvh flex flex-col">
-			<Navbar/>
-			<BannerWithSearch/>
-		</div>
-		<div class="container mx-auto p-6">
-			<h1 class="text-3xl font-bold text-center mb-8">The Best Properties</h1>
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-				{randomListings.map(listing => (
-					<ListingItem listing={listing} />
-				))}
-			</div>
-		</div>
-
-		<div class="h-10"></div>
-		<Footer/>
-	</body>
+  <Head title="Find your next home"/>
+  <body>
+    <Navbar/>
+    <main class="frame">
+      <BannerWithSearch/>
+      <section>
+        <div class="heading">
+          <h2>Featured homes</h2>
+          <a href="/property-hub/properties/">View all {listings.length} homes</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featured.map(listing => <ListingItem listing={listing} />)}
+        </div>
+      </section>
+    </main>
+    <Footer/>
+  </body>
 </html>
+<style>
+  .heading { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:space-between; align-items:baseline; margin:clamp(2rem,4vw,4rem) 0 1.5rem; }
+  h2 { font-size:clamp(1.7rem,3vw,2.4rem); }
+  .heading a { font-weight:700; font-size:.93rem; text-decoration:underline; text-underline-offset:.25rem; }
+</style>

@@ -1,24 +1,47 @@
 ---
-const searchUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/search/');
+import homes from '../data/db.json';
+const featured = homes.find(home => home.id === 10) ?? homes[0];
 ---
-
-<div class="relative bg-cover bg-center h-full mb-4 mx-4 p-12 rounded-lg" style="background-image: url('banner-image.jpg');">
-    <div class="absolute inset-0 bg-black opacity-50 rounded-lg shadow-xl shadow-black"></div>
-    <div class="relative z-10 flex flex-col items-center justify-center h-full text-gray-200 px-4 text-center">
-      <div class="flex flex-col justify-end h-full">
-        <h1 id="banner-title" class="text-4xl md:text-6xl font-bold mb-4">
-          Buy or rent properties easily online.
-        </h1>
-      </div>
-      <div class="h-full flex flex-col justify-center">
-          <div class="bg-white w-full bg-opacity-75 p-4 rounded-md flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4">
-            <a href={searchUrl} class="bg-yellow-500 text-gray-800 py-2 px-4 rounded-md flex items-center hover:bg-yellow-600 duration-300 transition-all ease-in-out">
-              <svg class="h-5 w-5 mr-2" fill="black" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
-              </svg>
-              Search properties
-            </a>
-          </div>
-      </div>
-    </div>
+<section class="hero">
+  <img src={featured.image} alt="" fetchpriority="high" />
+  <div class="content">
+    <h1>Find your<br/>next home</h1>
+    <form action="/property-hub/search/" role="search">
+      <select aria-label="Looking to" name="mode">
+        <option value="">Buy or rent</option>
+        <option>Buy</option>
+        <option>Rent</option>
+      </select>
+      <input type="search" aria-label="Location or home" name="q" placeholder="Location or home type" />
+      <button>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        Search
+      </button>
+    </form>
   </div>
+  <a href={'/property-hub/properties/' + featured.id + '/'}>{featured.name}, {featured.location.split(',')[0]} ↗</a>
+</section>
+<style>
+  .hero { isolation:isolate; position:relative; border-radius:1.55rem; overflow:hidden; background:var(--pine); color:white; }
+  img, .hero::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+  .hero::after { content:''; background:linear-gradient(90deg, #041b1ec7, #041b1e33 80%); }
+  .content { padding:clamp(4.5rem,9vw,8rem) 6%; }
+  h1 { font-size:clamp(3rem,7vw,6.6rem); font-weight:650; line-height:1.01; letter-spacing:-.06em; margin-bottom:2.4rem; }
+  form { display:flex; background:white; align-items:center; max-width:40rem; padding:.55rem; color:var(--ink); border-radius:1rem; }
+  select, input { padding:.75rem; background:white; }
+  select { font-weight:700; margin-right:1rem; }
+  input { flex:1; min-width:0; border-left:1px solid var(--line); padding-left:1.25rem; }
+  input::placeholder { color:#536764; }
+  button { background:var(--leaf); padding:1rem 1.4rem; border-radius:.7rem; display:flex; gap:.5rem; align-items:center; justify-content:center; font-weight:800; }
+  button:hover { background:#b9eb82; }
+  a { position:absolute; right:1.5rem; bottom:1.35rem; font-size:.88rem; font-weight:650; text-shadow:0 1px 5px #000; }
+  a:hover { text-decoration:underline; }
+  @media(max-width:680px) {
+    .content { padding:4rem 6% 5rem; }
+    form { flex-direction:column; align-items:stretch; }
+    select { margin:0; }
+    input { border:0; border-top:1px solid var(--line); padding:1rem .75rem; }
+  }
+</style>

@@ -35,3 +35,10 @@ test('rent is monthly and purchase prices have no monthly suffix', () => {
   assert.ok(html.includes('$1,200,000'));
   assert.ok(!html.includes('$1,200,000 / mo'));
 });
+
+test('home search submits to the Pages base path without JavaScript', () => {
+  const page = readFileSync('dist/index.html', 'utf8');
+  assert.match(page, /action="\/property-hub\/search\/"/);
+  assert.match(page, /name="mode"/);
+  assert.match(page, /name="q"/);
+});
