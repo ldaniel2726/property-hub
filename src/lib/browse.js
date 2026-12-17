@@ -27,7 +27,11 @@ function render() {
 
 byId('open-filters').onclick = () => {
   form.reset();
-  for (const [key, value] of Object.entries(filters)) form.elements.namedItem(key).value = value;
+  for (const [key, value] of Object.entries(filters)) {
+    const field = form.elements.namedItem(key);
+    if (field.type === 'checkbox') field.checked = value === '1';
+    else field.value = value;
+  }
   dialog.showModal();
 };
 byId('close-filters').onclick = () => dialog.close();

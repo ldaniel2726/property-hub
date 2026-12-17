@@ -7,7 +7,7 @@ import Footer from './Footer.astro';
 const fields = [
   ['min-price', 'Min price ($)'], ['max-price', 'Max price ($)'],
   ['min-size', 'Min area (m²)'], ['max-size', 'Max area (m²)'],
-  ['min-bedrooms', 'Min bedrooms'],
+  ['min-bedrooms', 'Min bedrooms'], ['min-bathrooms', 'Min bathrooms'],
 ];
 ---
 <html lang="en">
@@ -29,8 +29,23 @@ const fields = [
         <form id="filters">
           <h2 id="filter-title">Filter homes</h2>
           <div class="fields">
+            <label>Looking to
+              <select name="mode" class="field"><option value="">Buy or rent</option><option>Buy</option><option>Rent</option></select>
+            </label>
+            <label>Home type
+              <select name="type" class="field"><option value="">All types</option>
+                {[...new Set(homes.map(home => home.type))].sort().map(type => <option>{type}</option>)}
+              </select>
+            </label>
             {fields.map(([id,label]) => <label>{label}<input class="field" id={id} name={id} type="number" min="0" placeholder="Any" /></label>)}
           </div>
+          <fieldset>
+            <legend>Must have</legend>
+            <div class="fields">
+              {[...new Set(homes.flatMap(home => home.amenities))].sort().map(item =>
+                <label><input type="checkbox" name={'has-' + item} value="1" /> {item}</label>)}
+            </div>
+          </fieldset>
           <div class="buttons">
             <button type="button" id="clear-filters">Reset filters</button>
             <button type="button" id="close-filters">Cancel</button>
@@ -60,7 +75,11 @@ const fields = [
   dialog::backdrop { background:#0b252696; }
   .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
   label { font-size:.9rem; font-weight:650; }
-  label input { margin-top:.4rem; }
+  label .field { margin-top:.4rem; }
+  fieldset { margin:1.5rem 0; }
+  legend { font-weight:750; margin-bottom:.8rem; }
+  input[type=checkbox] { accent-color:var(--pine); width:1rem; height:1rem; vertical-align:middle; }
+  dialog { max-height:90dvh; overflow-y:auto; }
   h2 { font-size:1.5rem; margin-bottom:1.2rem; }
   .buttons { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-top:1.5rem; }
   #clear-filters { margin-right:auto; text-decoration:underline; }
