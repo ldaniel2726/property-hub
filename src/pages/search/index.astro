@@ -11,11 +11,11 @@ import Footer from '../../components/Footer.astro';
     <Navbar/>
     <h1 class="font-bold m-12 text-4xl text-gray-800">Search Properties</h1>
     <div class="m-12 flex justify-between">
-      <input 
-        type="text" 
+      <input
+        type="text"
         id="search-bar"
         aria-label="Search by name"
-        placeholder="Search by name..." 
+        placeholder="Search by name..."
         class="border p-2 rounded-lg w-full"
       />
     </div>
@@ -80,8 +80,8 @@ import Footer from '../../components/Footer.astro';
     <div id="no-results" class="m-12 text-center text-gray-500 text-2xl hidden">No results matched the search</div>
     <div id="listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 m-12">
       {listings.map(listing => (
-        <div 
-          class="listing-item" 
+        <div
+          class="listing-item"
           data-listing={JSON.stringify({
             name: listing.name,
             price: listing.price,
@@ -89,17 +89,7 @@ import Footer from '../../components/Footer.astro';
             bedrooms: listing.bedrooms
           })}
         >
-          <ListingItem 
-		  	    id={listing.id}
-            rentOrBuy={listing.rentOrBuy}
-            title={listing.name}
-            image={listing.image}
-            price={listing.price}
-            category={listing.type}
-            desc={listing.desc}
-            size={listing.size}
-            bedrooms={listing.bedrooms}
-          />
+          <ListingItem listing={listing} />
         </div>
       ))}
     </div>

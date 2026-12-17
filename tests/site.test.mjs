@@ -28,3 +28,10 @@ test('each home has its own illustration and description', () => {
     assert.equal(new Set(homes.map(home => home[key])).size, homes.length);
   }
 });
+
+test('rent is monthly and purchase prices have no monthly suffix', () => {
+  const html = readFileSync('dist/properties/index.html', 'utf8');
+  assert.ok(html.includes('$3,850 / mo'));
+  assert.ok(html.includes('$1,200,000'));
+  assert.ok(!html.includes('$1,200,000 / mo'));
+});
