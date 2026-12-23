@@ -20,6 +20,11 @@ const rows = [
     <h2 id="compare-title">Compare homes</h2>
     <button>Close</button>
   </form>
+  <div class="share">
+    <button class="action" id="copy-comparison">Copy comparison link</button>
+    <input class="field" id="comparison-url" readonly aria-label="Comparison link" />
+    <span role="status" id="copy-result"></span>
+  </div>
   <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
     <table>
       <thead>
@@ -40,15 +45,50 @@ const rows = [
 </dialog>
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('#comparison')!;
-  document.getElementById('compare')!.onclick = () => {
-    const ids = new Set(Array.from(document.querySelectorAll<HTMLElement>('.listing-item:not([hidden])'), card => card.dataset.id));
+  const address = document.querySelector<HTMLInputElement>('#comparison-url')!;
+  const feedback = document.getElementById('copy-result')!;
+  const known = Array.from(dialog.querySelectorAll<HTMLElement>('th[data-home]'), cell => cell.dataset.home!);
+
+  function showComparison(ids: Set<string>) {
+    const chosen = known.filter(id => ids.has(id));
+    if (chosen.length < 2) return;
+    const url = new URL(location.pathname, location.origin);
+    url.hash = 'compare=' + chosen.join(',');
+    address.value = url.href;
+    feedback.textContent = '';
     dialog.querySelectorAll<HTMLElement>('[data-home]').forEach(cell => {
       cell.hidden = !ids.has(cell.dataset.home);
     });
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+  }
+
+  document.getElementById('compare')!.onclick = () => {
+    const visible = document.querySelectorAll<HTMLElement>('.listing-item:not([hidden])');
+    showComparison(new Set(Array.from(visible, card => card.dataset.id!)));
   };
+  document.getElementById('copy-comparison')!.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(address.value);
+      feedback.textContent = 'Link copied.';
+    } catch {
+      address.select();
+      feedback.textContent = 'Copy the selected link.';
+    }
+  };
+  address.onclick = () => address.select();
+  function openShared() {
+    const raw = new URLSearchParams(location.hash.slice(1)).get('compare');
+    if (raw && raw.length <= 256) showComparison(new Set(raw.split(',')));
+  }
+  dialog.onclose = () => {
+    if (location.hash.startsWith('#compare=')) history.replaceState(null, '', location.pathname + location.search);
+  };
+  window.addEventListener('hashchange', openShared);
+  openShared();
 </script>
 <style>
+  .share { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-bottom:1rem; }
+  .share input { min-width:0; flex:1 1 14rem; }
   .comparison, form { display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; }
   .comparison { margin-bottom:1.6rem; }
   button:disabled { background:var(--mist); color:#526662; cursor:not-allowed; }
