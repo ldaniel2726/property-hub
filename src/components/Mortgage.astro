@@ -1,0 +1,46 @@
+---
+interface Props { price: number }
+const { price } = Astro.props;
+---
+<section id="mortgage" data-price={price}>
+  <h2>Mortgage calculator</h2>
+  <div class="inputs">
+    <label>Down payment ($)
+      <input class="field" type="number" min="0" max={price} step="0.01" value={Math.round(price * .2)} required />
+    </label>
+    <label>Annual interest (%)
+      <input class="field" type="number" min="0" max="100" step="0.01" value="6" required />
+    </label>
+    <label>Term (years)
+      <input class="field" type="number" min="1" max="50" value="30" required />
+    </label>
+  </div>
+  <output aria-live="polite"></output>
+  <p>Illustrative fixed-rate estimate for principal and interest only. Taxes, insurance and fees are excluded.</p>
+</section>
+<script>
+  import { monthlyPayment } from '../lib/mortgage.js';
+  const panel = document.querySelector<HTMLElement>('#mortgage');
+  if (panel) {
+    const fields = Array.from(panel.querySelectorAll('input'));
+    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const calculate = () => {
+      const [deposit, rate, years] = fields.map(input => input.valueAsNumber);
+      const amount = monthlyPayment(Number(panel.dataset.price), deposit, rate, years);
+      const invalid = fields.find(input => !input.validity.valid);
+      panel.querySelector('output')!.textContent = invalid ? invalid.validationMessage :
+        amount === null ? 'Check the values above.' : usd.format(amount) + ' per month';
+    };
+    panel.addEventListener('input', calculate);
+    calculate();
+  }
+</script>
+<style>
+  section { padding:clamp(1rem, 3vw, 2rem); margin:2rem 0; border-radius:1rem; background:var(--mist); }
+  h2 { font-size:1.55rem; }
+  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; margin:1.25rem 0; }
+  label { font-weight:650; }
+  input { margin-top:.4rem; width:100%; }
+  output { display:block; font-size:1.25rem; font-weight:800; color:var(--pine); }
+  p { color:#405d58; margin-top:.35rem; font-size:.9rem; }
+</style>

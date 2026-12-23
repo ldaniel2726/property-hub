@@ -171,3 +171,13 @@ test('printed listing excludes private drafts and navigation', async t => {
   assert.ok(await page.locator('h1').isVisible());
   assert.match(await page.textContent('.source'), /github.io\/property-hub\/properties\/1\//);
 });
+test('mortgage updates on phones and is absent on rentals', async t => {
+  const page = await visit(t, 'properties/1/', 360);
+  await page.getByLabel('Annual interest').fill('0');
+  await page.getByLabel('Term (years)').fill('10');
+  assert.equal(await page.textContent('#mortgage output'), '$8,000.00 per month');
+  await page.getByLabel('Down payment').fill('1500000');
+  assert.doesNotMatch(await page.textContent('#mortgage output'), /per month/);
+  await page.goto(base + 'properties/2/');
+  assert.equal(await page.locator('#mortgage').count(), 0);
+});
