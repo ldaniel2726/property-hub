@@ -3,6 +3,7 @@ import { priceLabel, unitLabel } from '../../lib/format';
 import SaveHome from '../../components/SaveHome.astro';
 import ListingItem from '../../components/ListingItem.astro';
 import { recommendations } from '../../lib/catalog';
+import Mortgage from '../../components/Mortgage.astro';
 import Inquiry from '../../components/Inquiry.astro';
 import Navbar from '../../components/Navbar.astro';
 import Head from '../../components/Head.astro';
@@ -55,6 +56,7 @@ const similar = recommendations(listings, listing);
           <button id="next" aria-label="Next photo">→</button>
         </div>
       </dialog>
+      {listing.rentOrBuy === 'Buy' && <Mortgage price={listing.price} />}
       <section id="recent" data-home={listing.id} hidden>
         <h2>Recently viewed</h2>
         <nav aria-label="Recent homes"></nav>
