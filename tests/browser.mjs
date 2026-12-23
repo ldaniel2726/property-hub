@@ -181,3 +181,16 @@ test('mortgage updates on phones and is absent on rentals', async t => {
   await page.goto(base + 'properties/2/');
   assert.equal(await page.locator('#mortgage').count(), 0);
 });
+test('shared comparison works in a clean browser without changing saved homes', async t => {
+  const page = await visit(t, 'saved/#compare=1,2,2,999', 360);
+  await page.waitForSelector('#comparison[open]');
+  assert.equal(await page.locator('#comparison th[data-home]:visible').count(), 2);
+  assert.equal(await page.inputValue('#comparison-url'), base + 'saved/#compare=1,2');
+  await page.click('#copy-comparison');
+  await page.waitForFunction(() => document.getElementById('copy-result').textContent.length > 0);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => location.hash === '');
+  assert.equal(await page.locator('.listing-item:visible').count(), 0);
+  await page.goto(base + 'saved/#compare=1,1,unknown');
+  assert.ok(await page.locator('#comparison').isHidden());
+});

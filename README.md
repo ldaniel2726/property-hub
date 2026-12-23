@@ -46,3 +46,4 @@ Edit the [sample catalog](src/data/db.json) to change listings. The [shared cata
 The [photo credits](PHOTOS.md) link to the illustrative Unsplash images. No listing represents an actual offer.
 
 The area map is rendered from US Atlas states-albers-10m with d3-geo. See [the map license](public/us-atlas-license.txt). Markers indicate approximate areas for fictional listings.
+From Saved homes, filter your shortlist and choose Compare homes, then Copy comparison link. The link opens those homes in a comparison dialog without importing them into the recipient's saved list.
